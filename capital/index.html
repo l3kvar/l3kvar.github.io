@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capital Club &amp; Restaurant · Nitra</title>
+<meta name="description" content="Lobby bar a reštaurácia v Hoteli Capital, Farská 16, Nitra. Každý deň 18:00 – 01:00. Víkendy patria eventom a koncertom.">
+<meta property="og:title" content="Capital Club & Restaurant · Nitra">
+<meta property="og:description" content="Lobby bar v historickom srdci Nitry. Farská 16, každý deň 18:00 – 01:00.">
+<meta property="og:image" content="img/sign_s.webp">
+<meta name="theme-color" content="#110c08">
+<link rel="icon" href="img/logo_hc.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#110c08; --ink2:#1a130d; --wood:#2a1d13; --brass:#c9a45c; --brass2:#e6cb8f; --brick:#9a5636;
+  --cream:#efe4cf; --mute:#b5a58a; --line:rgba(201,164,92,.28); --green:#8fbf7a; --red:#d06a4f;
+  --serif:'Forum','Spectral',Georgia,serif; --text:'Spectral',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --pad:clamp(16px,4vw,56px); --bar:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--cream);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--text);font-weight:300;font-size:clamp(16px,1.05vw + 8px,19px);line-height:1.55;background:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:.78em;letter-spacing:.06em}
+.uv{color:#e8b04a;font-family:var(--mono);font-size:.7em;vertical-align:super;margin-left:1px;cursor:help}
+::selection{background:var(--brass);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){ body.cur, body.cur a, body.cur button{cursor:none} }
+
+/* ---------- top bar ---------- */
+#top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:18px;padding:0 var(--pad);
+  background:rgba(17,12,8,.92);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+#top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+#top .logo img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+#top .logo span{font-family:var(--serif);font-size:18px;letter-spacing:.08em}
+.st{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.open .dot{background:var(--green);box-shadow:0 0 0 0 rgba(143,191,122,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(143,191,122,0)}100%{box-shadow:0 0 0 0 rgba(143,191,122,0)}}
+#top .next{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-decoration:none}
+#top .next b{color:var(--brass2);font-weight:400}
+#top .sp{flex:1}
+.langs{display:flex;gap:2px}
+.langs button{padding:4px 7px;font-family:var(--mono);font-size:12px;color:var(--mute);border:1px solid transparent}
+.langs button.on{color:var(--ink);background:var(--brass)}
+.call{padding:7px 12px;border:1px solid var(--brass);color:var(--brass2);text-decoration:none;white-space:nowrap}
+.call:hover{background:var(--brass);color:var(--ink)}
+@media (max-width:900px){
+  :root{--bar:84px}
+  #top{flex-wrap:wrap;height:var(--bar);row-gap:0;align-content:center;padding-top:4px;padding-bottom:4px}
+  #top .logo span{display:none}
+  #top .next{order:5;flex:1 1 100%;font-size:11.5px}
+  #top .sp{display:none}
+  .st{flex:1}
+  .call{padding:6px 9px}
+}
+@media (max-width:480px){#top{gap:10px;font-size:11.5px}#top .logo{display:none}.langs button{padding:4px 5px}.call{font-size:0;padding:5px 10px}.call::before{content:"☎";font-size:16px}}
+
+/* ---------- hero ---------- */
+#hero{position:relative;padding-top:var(--bar);background:var(--ink)}
+#hero .pano{position:relative;height:clamp(240px,56vh,620px);overflow:hidden;background:#000;border-bottom:1px solid var(--brass)}
+#hero .pano img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;filter:brightness(.18) saturate(.6);
+  animation:lights 2.4s .25s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes lights{0%{filter:brightness(.18) saturate(.6)}18%{filter:brightness(.55) saturate(.8)}22%{filter:brightness(.3)}40%,100%{filter:brightness(.95) saturate(1)}}
+@keyframes span{0%,8%{object-position:0% 80%}50%,58%{object-position:100% 80%}100%{object-position:0% 80%}}
+.hcopy{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end;padding:clamp(28px,5vh,56px) var(--pad) clamp(40px,7vh,80px);max-width:1800px;margin:0 auto}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--brass);text-transform:uppercase;margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,7.4vw,132px);line-height:.9;letter-spacing:.01em;color:var(--brass2)}
+h1 .amp{color:var(--cream);font-size:.7em}
+.lede{max-width:38ch;margin-top:18px;font-size:clamp(17px,1.5vw,22px);color:var(--cream)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid var(--brass);text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.btn.f{background:var(--brass);color:var(--ink)}
+.btn:hover{background:var(--brass2);color:var(--ink);border-color:var(--brass2)}
+.plate{width:min(340px,100%);border:1px solid var(--brass);padding:18px 20px;background:var(--ink2);font-family:var(--mono);font-size:13px}
+.plate .t{font-family:var(--serif);font-size:30px;line-height:1.05;color:var(--brass2);margin:6px 0 8px}
+.plate .r{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;color:var(--mute)}
+.plate .r b{color:var(--cream);font-weight:400;text-align:right}
+@media (max-width:900px){
+  #hero .pano{height:42vh;min-height:230px}
+  #hero .pano img{animation:lights 2.4s .25s cubic-bezier(.2,.7,.2,1) forwards, span 22s 2.6s ease-in-out infinite}
+  .hcopy{grid-template-columns:1fr;padding-top:24px}
+  .plate{width:100%}
+}
+/* ---------- section basics ---------- */
+section{position:relative}
+.wrap{padding:clamp(70px,12vh,140px) var(--pad);max-width:1800px;margin:0 auto}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.lbl::before{content:"";width:34px;height:1px;background:var(--brass)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.6vw,92px);line-height:.95;color:var(--cream)}
+h2 em{font-style:normal;color:var(--brass2)}
+p.big{font-size:clamp(18px,1.6vw,24px);max-width:40ch;color:var(--cream);margin-top:22px}
+p.sm{color:var(--mute);max-width:48ch;margin-top:14px}
+
+/* ---------- clock night ---------- */
+#noc{background:var(--ink2);border-top:1px solid var(--line)}
+.noc{display:grid;grid-template-columns:minmax(300px,44%) 1fr;gap:clamp(24px,5vw,80px)}
+.clockcol{position:sticky;top:calc(var(--bar) + 4vh);height:calc(100vh - var(--bar) - 8vh);display:flex;flex-direction:column;justify-content:center}
+#clock{width:min(100%,62vh);aspect-ratio:1;margin:0 auto}
+.clockcap{text-align:center;margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.clockcap b{color:var(--brass2);font-weight:400;font-size:15px}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 0}
+.ch .tm{font-family:var(--mono);color:var(--brass);font-size:14px;letter-spacing:.14em}
+.ch h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,64px);line-height:1;margin:10px 0 14px}
+.ch p{max-width:44ch;color:var(--cream)}
+.ch .ph{margin-top:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.ch .ph img{width:100%;height:100%;object-fit:cover}
+.ch .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.ch .duo img{aspect-ratio:1;object-fit:cover;border:1px solid var(--line);width:100%}
+@media (max-width:900px){
+  .noc{grid-template-columns:1fr}
+  .clockcol{top:var(--bar);height:auto;z-index:5;background:var(--ink2);padding:10px 0 8px;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:14px;justify-content:flex-start}
+  #clock{width:92px;margin:0}
+  .clockcap{text-align:left;margin:0}
+  .ch{min-height:auto;padding:46px 0}
+}
+
+/* ---------- panorama ---------- */
+#pano{background:#000;overflow:hidden}
+.ptrack{height:100vh;height:100svh;position:relative;overflow:hidden}
+.pstrip{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform}
+.pstrip img{height:100%;width:auto;max-width:none}
+.pnote{position:absolute;left:var(--pad);bottom:clamp(20px,6vh,60px);z-index:2;max-width:min(520px,80vw);background:rgba(17,12,8,.86);border:1px solid var(--line);padding:18px 20px}
+.pnote h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,44px);line-height:1;color:var(--brass2)}
+.pnote p{margin-top:8px;font-size:.95em}
+.pprog{position:absolute;right:var(--pad);bottom:clamp(20px,6vh,60px);z-index:2;font-family:var(--mono);font-size:12px;color:var(--mute);background:rgba(17,12,8,.86);padding:6px 10px;border:1px solid var(--line)}
+@media (max-width:900px){.ptrack{height:62vh}.pnote{position:relative;left:auto;bottom:auto;margin:0;max-width:none;border-left:0;border-right:0}.pwrap-m .pnote{display:block}}
+
+/* ---------- program ---------- */
+#program{border-top:1px solid var(--line)}
+.nextcard{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(20px,4vw,60px);margin-top:44px;border:1px solid var(--brass);padding:clamp(16px,2.5vw,32px)}
+.nextcard img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.nextcard .d{font-family:var(--mono);color:var(--brass);letter-spacing:.12em}
+.nextcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,80px);line-height:.95;margin:10px 0 16px;color:var(--brass2)}
+.cd{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.cd div{border:1px solid var(--line);padding:10px 6px;flex:1 1 0;min-width:0;max-width:96px;text-align:center}
+.cd b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:var(--cream)}
+.cd span{font-family:var(--mono);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.weekly{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute)}
+@media (max-width:760px){.nextcard{grid-template-columns:1fr}.nextcard img{aspect-ratio:16/10}}
+.arch{margin-top:64px}
+.arch h4{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;margin-bottom:10px}
+.row{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;position:relative}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .dt{font-family:var(--mono);font-size:13px;color:var(--brass)}
+.row .nm{font-family:var(--serif);font-size:clamp(24px,2.8vw,44px);line-height:1.05}
+.row .who{color:var(--mute);font-size:.95em;margin-top:4px}
+.row .hr{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+.row:hover .nm{color:var(--brass2)}
+.row .thumb{display:none}
+#peek{position:fixed;z-index:40;width:230px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-55%) rotate(-3deg) scale(.9);transition:opacity .2s,transform .25s;border:1px solid var(--brass);background:#000}
+#peek img{width:100%;height:100%;object-fit:cover}
+#peek.on{opacity:1;transform:translate(-50%,-55%) rotate(-3deg) scale(1)}
+@media (hover:none),(max-width:900px){
+  #peek{display:none}
+  .row{grid-template-columns:76px 1fr;gap:14px}
+  .row .thumb{display:block;grid-row:1 / span 3;width:76px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+  .row .dt{grid-column:2}
+  .row .hr{grid-column:2}
+}
+
+/* ---------- kitchen + hotel ---------- */
+#kuchyna{background:var(--ink2);border-top:1px solid var(--line)}
+.kgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.kimgs{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.kimgs img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.kimgs img:last-child{margin-top:18%}
+@media (max-width:900px){.kgrid{grid-template-columns:1fr}}
+.hlist{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.hlist div{padding:24px 22px 26px 0;border-right:1px solid var(--line);margin-right:22px}
+.hlist div:last-child{border-right:0}
+.hlist b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,80px);line-height:1;color:var(--brass2)}
+.hlist h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:8px 0 6px}
+.hlist p{color:var(--mute);font-size:.95em}
+.hlist a{color:var(--brass2)}
+@media (max-width:1000px){.hlist{grid-template-columns:1fr 1fr}.hlist div:nth-child(2){border-right:0}}
+@media (max-width:560px){.hlist{grid-template-columns:1fr}.hlist div{border-right:0;border-bottom:1px solid var(--line);margin-right:0}}
+
+/* ---------- gallery ---------- */
+#galeria{border-top:1px solid var(--line)}
+.gal{columns:4 260px;column-gap:10px;margin-top:40px}
+.gal button{display:block;width:100%;margin:0 0 10px;break-inside:avoid;border:1px solid var(--line);overflow:hidden;background:#000}
+.gal img{width:100%;transition:transform .6s,filter .4s;filter:saturate(.9)}
+.gal button:hover img{transform:scale(1.04);filter:saturate(1.1)}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(8,5,3,.96);display:none;align-items:center;justify-content:center;padding:var(--pad)}
+#lb.on{display:flex}
+#lb img{max-height:86vh;max-width:100%;border:1px solid var(--brass)}
+#lb .x{position:absolute;top:14px;right:var(--pad);font-family:var(--mono);font-size:13px;border:1px solid var(--brass);padding:8px 12px;color:var(--brass2)}
+#flash{position:fixed;inset:0;z-index:90;background:#fff6e4;opacity:0;pointer-events:none}
+
+/* ---------- contact ---------- */
+#kontakt{background:var(--wood);border-top:1px solid var(--brass)}
+.kgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,80px);margin-top:40px}
+.hours{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px}
+.hours td{padding:11px 0;border-top:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--brass2)}
+.hours tr.today td:first-child::after{content:" ●";color:var(--green)}
+.cl{list-style:none;font-size:1.05em}
+.cl li{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cl li span{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+.cl a{text-decoration:none;border-bottom:1px solid var(--line)}
+.cl a:hover{color:var(--brass2);border-color:var(--brass)}
+@media (max-width:900px){.kgrid2{grid-template-columns:1fr}}
+footer{padding:44px var(--pad) 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:12px;color:var(--mute)}
+footer .since{font-family:var(--serif);font-size:clamp(40px,7vw,110px);color:var(--brass2);line-height:1;letter-spacing:.04em}
+
+/* ---------- cursor ---------- */
+#cur{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid var(--brass2);border-radius:50%;pointer-events:none;z-index:100;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s}
+#cur::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;background:var(--brass2);border-radius:50%}
+#cur.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(201,164,92,.12)}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+
+.rv{opacity:0;transform:translateY(24px)}
+.no-js .rv,.nogsap .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#hero .pano img{filter:none}}
+</style>
+</head>
+<body class="no-js">
+
+<header id="top">
+  <a class="logo" href="#hero" aria-label="Capital Club"><img src="img/logo_hc.webp" alt="Hotel Capital logo"><span>CAPITAL</span></a>
+  <div class="st" id="st"><i class="dot"></i><span id="stTxt">…</span></div>
+  <a class="next" href="#program" id="nextTop"></a>
+  <div class="sp"></div>
+  <div class="langs" role="group" aria-label="Language"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button></div>
+  <a class="call" href="tel:+421917755601" data-t="call">Zavolať</a>
+</header>
+
+<section id="hero">
+  <div class="pano"><img src="img/sign.webp" alt="Nápis Since 1933 Capital Club & Restaurant na fasáde, Farská 16" id="heroImg"></div>
+    <div class="hcopy">
+    <div>
+      <div class="kick" data-t="kick">Hotel Capital · Farská 16 · Nitra</div>
+      <h1>Capital Club <span class="amp">&amp;</span><br>Restaurant</h1>
+      <p class="lede" data-t="lede">Lobby bar v historickom srdci Nitry. Kreslá, lampy, dobrý drink a cez víkend živá hudba.</p>
+      <div class="acts">
+        <a class="btn f" href="tel:+421917755601" data-t="b1">Rezervovať stôl</a>
+        <a class="btn" href="https://maps.google.com/?q=Hotel+Capital,+Farsk%C3%A1+16,+949+01+Nitra" target="_blank" rel="noopener" data-t="b2">Navigovať</a>
+        <a class="btn" href="#program" data-t="b3">Program</a>
+      </div>
+    </div>
+    <div class="plate" aria-live="polite">
+      <div id="plSt" class="st"><i class="dot"></i><span id="plStTxt">…</span></div>
+      <div class="t" id="plBig">…</div>
+      <div class="r"><span data-t="daily">Každý deň</span><b>18:00 – 01:00</b></div>
+      <div class="r"><span data-t="nextL">Najbližšie</span><b id="plNext">…</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="noc">
+  <div class="wrap">
+    <div class="lbl" data-t="nocL">Jeden večer v Capitali</div>
+    <h2 data-t="nocH" data-html>Na stene baru visia <em>hodiny</em>. Toto je ich večer.</h2>
+    <div class="noc">
+      <div class="clockcol">
+        <svg id="clock" viewBox="0 0 400 400" aria-label="Hodiny"></svg>
+        <div class="clockcap"><span data-t="nitraNow">Teraz v Nitre</span> <b id="capT">--:--</b><br><span id="capS"></span></div>
+      </div>
+      <div class="chs">
+        <article class="ch" data-h="18" data-m="0">
+          <div class="tm">18:00</div>
+          <h3 data-t="c1h">Otvárame salónik</h3>
+          <p data-t="c1p">Kožené kreslá, stolové lampy, drevená podlaha. Prvý drink po práci, stretnutie s priateľmi alebo pokojný kút pre dvoch.</p>
+          <div class="ph"><img loading="lazy" src="img/salonik_s.webp" alt="Salónik s koženými kreslami"></div>
+        </article>
+        <article class="ch" data-h="19" data-m="30">
+          <div class="tm">19:30</div>
+          <h3 data-t="c2h">Večera</h3>
+          <p data-t="c2p" data-html>Reštaurácia varí do neskorého večera. V roku 2022 tu kraľovala tradičná ukrajinská kuchyňa šéfkuchárov Volodymyra a Vasyla<i class="uv" title="Podľa IG 2022, treba overiť aktuálne menu">*</i>.</p>
+          <div class="duo"><img loading="lazy" src="img/vareniky.webp" alt="Vareniky"><img loading="lazy" src="img/kuchar.webp" alt="Šéfkuchár"></div>
+        </article>
+        <article class="ch" data-h="21" data-m="0">
+          <div class="tm">21:00</div>
+          <h3 data-t="c3h">Bar sa rozsvieti</h3>
+          <p data-t="c3p">Koktaily, vína, pivo a prémiové destiláty v krištáli. Barman ti poradí, aj keď nevieš, na čo máš chuť.</p>
+          <div class="duo"><img loading="lazy" src="img/nalievanie.webp" alt="Nalievanie koktailu"><img loading="lazy" src="img/kristal.webp" alt="Krištáľový pohár"></div>
+        </article>
+        <article class="ch" data-h="22" data-m="30">
+          <div class="tm">22:30 · PI / SO</div>
+          <h3 data-t="c4h">Víkend: koncert, DJ, retro</h3>
+          <p data-t="c4p">Víkendy v Capital Clube patria eventom a koncertom. Lasery na tehlovej stene, retro hity, jazz, blues aj veľké silvestrovské noci.</p>
+          <div class="ph"><img loading="lazy" src="img/laser_s.webp" alt="Party s lasermi"></div>
+        </article>
+        <article class="ch" data-h="1" data-m="0">
+          <div class="tm">01:00</div>
+          <h3 data-t="c5h">Dobrú noc, Nitra</h3>
+          <p data-t="c5p">Svetlá na Farskej zhasínajú. Ak sa ti nechce domov, hore v hoteli je 45 izieb a apartmánov.</p>
+          <div class="ph"><img loading="lazy" src="img/terasa_s.webp" alt="Terasa na Farskej v noci"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pano">
+  <div class="ptrack">
+    <div class="pstrip" id="pstrip"><img src="img/bar.webp" alt="Bar s tehlovou stenou, hodinami a lustrami"><img src="img/salonik.webp" alt="Salónik"></div>
+    <div class="pnote"><h3 data-t="pnH">Prejdi sa barom</h3><p data-t="pnP">Tehlová stena, zlaté stĺpy, lustre a hodiny, podľa ktorých je postavený tento web. Fotky sú priamo z Capital Clubu.</p></div>
+    <div class="pprog mono" id="pprog">← →</div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <div class="lbl" data-t="prL">Program</div>
+    <h2 data-t="prH" data-html>Čo sa tu <em>deje</em></h2>
+    <div class="nextcard rv">
+      <img src="img/luster.webp" alt="Luster v Hoteli Capital" loading="lazy">
+      <div>
+        <div class="d" id="evD">31. 12. 2026 · 20:00 – 04:00</div>
+        <h3 id="evN">Silvester v Capitali</h3>
+        <p id="evP" data-t="evP" data-html>Rozlúčka s rokom v hotelovom klube. Silvester 2022 tu hrali Cigánski diabli, tento rok program ešte doplníme<i class="uv" title="Ukážkový event, podnik ho potvrdí">*</i>.</p>
+        <div class="cd" id="cd"><div><b id="cdD">0</b><span data-t="dd">dní</span></div><div><b id="cdH">0</b><span data-t="hh">hod</span></div><div><b id="cdM">0</b><span data-t="mm">min</span></div><div><b id="cdS">0</b><span data-t="ss">sek</span></div></div>
+        <p class="weekly" data-t="weekly">Každý víkend: eventy a koncerty. Vstupenky a stoly na tel. 0918 110 531.</p>
+        <div class="acts"><a class="btn f" href="tel:+421918110531" data-t="b4">Objednať miesta</a></div>
+      </div>
+    </div>
+    <div class="arch">
+      <h4 data-t="arH">Z archívu Capitalu</h4>
+      <div id="rows"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kuchyna">
+  <div class="wrap">
+    <div class="kgrid">
+      <div>
+        <div class="lbl" data-t="hoL">Viac než bar</div>
+        <h2 data-t="hoH" data-html>Hotel <em>Capital</em>, od roku 1933</h2>
+        <p class="big" data-t="hoP">Capital Club je srdce hotela v centre Nitry. Pod jednou strechou nájdeš bar, reštauráciu, ubytovanie, wellness aj miesto na svadbu.</p>
+        <p class="sm" data-t="hoQ">„Najkrajšie chvíle v živote sú tie, kedy cítite, že ste v správnom čase na správnom mieste.“ — Hotel Capital</p>
+      </div>
+      <div class="kimgs"><img loading="lazy" src="img/luster.webp" alt="Luster"><img loading="lazy" src="img/diabli.webp" alt="Hostia na chodbe hotela"></div>
+    </div>
+    <div class="hlist">
+      <div class="rv"><b>45</b><h3 data-t="h1h">izieb a apartmánov</h3><p data-t="h1p">Štandard, podkrovné, trojlôžkové izby aj apartmány pár krokov od Nitrianskeho hradu.</p></div>
+      <div class="rv"><b>3</b><h3 data-t="h2h">wellness</h3><p data-t="h2p">Bazén, vírivka a fínska sauna, k tomu fitness.</p></div>
+      <div class="rv"><b>50</b><h3 data-t="h3h">hostí na svadbe</h3><p data-t="h3p">Sála do 50 hostí, sobáš priamo v hoteli, kostoly 2 až 6 minút pešo.</p></div>
+      <div class="rv"><b>24/7</b><h3 data-t="h4h">recepcia</h3><p data-t="h4p" data-html>Oslavy a firemné akcie: <a href="tel:+421910618258">+421 910 618 258</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="lbl" data-t="gaL">Galéria</div>
+    <h2 data-t="gaH" data-html>Zblízka</h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="lbl" data-t="koL">Kontakt</div>
+    <h2 data-t="koH" data-html>Farská 16. <em>Vidíme sa.</em></h2>
+    <div class="kgrid2">
+      <div>
+        <table class="hours" id="hours"></table>
+        <p class="sm" data-t="hNote">Hotelová recepcia je otvorená nonstop.</p>
+      </div>
+      <ul class="cl">
+        <li><span data-t="adr">Adresa</span><a href="https://maps.google.com/?q=Hotel+Capital,+Farsk%C3%A1+16,+949+01+Nitra" target="_blank" rel="noopener">Farská 16, 949 01 Nitra</a></li>
+        <li><span data-t="tel">Bar a reštaurácia</span><a href="tel:+421917755601">+421 917 755 601</a></li>
+        <li><span data-t="tel2">Eventy a vstupenky</span><a href="tel:+421918110531">0918 110 531</a></li>
+        <li><span>E-mail</span><a href="mailto:hotelcapital@hotelcapital.sk">hotelcapital@hotelcapital.sk</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/capitalclubandhotel/" target="_blank" rel="noopener">@capitalclubandhotel</a></li>
+        <li><span>Facebook</span><a href="https://www.facebook.com/hotelcapitalnitra" target="_blank" rel="noopener">Hotel Capital Nitra</a></li>
+      </ul>
+    </div>
+  </div>
+  <footer>
+    <div class="since">Since 1933</div>
+    <div data-t="foot" data-html>Capital Club &amp; Restaurant · Hotel Capital Nitra<br><span class="uv">*</span> údaj treba overiť s podnikom</div>
+  </footer>
+</section>
+
+<div id="peek"><img alt=""></div>
+<div id="lb" role="dialog" aria-modal="true"><button class="x" data-t="close">Zavrieť ✕</button><img alt=""></div>
+<div id="flash"></div>
+<div id="cur"></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+document.body.classList.remove('no-js');
+const T={
+sk:{call:"Zavolať",kick:"Hotel Capital · Farská 16 · Nitra",lede:"Lobby bar v historickom srdci Nitry. Kreslá, lampy, dobrý drink a cez víkend živá hudba.",b1:"Rezervovať stôl",b2:"Navigovať",b3:"Program",daily:"Každý deň",nextL:"Najbližšie",
+nocL:"Jeden večer v Capitali",nocH:"Na stene baru visia <em>hodiny</em>. Toto je ich večer.",nitraNow:"Teraz v Nitre",
+c1h:"Otvárame salónik",c1p:"Kožené kreslá, stolové lampy, drevená podlaha. Prvý drink po práci, stretnutie s priateľmi alebo pokojný kút pre dvoch.",
+c2h:"Večera",c2p:"Reštaurácia varí do neskorého večera. V roku 2022 tu kraľovala tradičná ukrajinská kuchyňa šéfkuchárov Volodymyra a Vasyla<i class=\"uv\" title=\"Podľa IG 2022, treba overiť aktuálne menu\">*</i>.",
+c3h:"Bar sa rozsvieti",c3p:"Koktaily, vína, pivo a prémiové destiláty v krištáli. Barman ti poradí, aj keď nevieš, na čo máš chuť.",
+c4h:"Víkend: koncert, DJ, retro",c4p:"Víkendy v Capital Clube patria eventom a koncertom. Lasery na tehlovej stene, retro hity, jazz, blues aj veľké silvestrovské noci.",
+c5h:"Dobrú noc, Nitra",c5p:"Svetlá na Farskej zhasínajú. Ak sa ti nechce domov, hore v hoteli je 45 izieb a apartmánov.",
+pnH:"Prejdi sa barom",pnP:"Tehlová stena, zlaté stĺpy, lustre a hodiny, podľa ktorých je postavený tento web. Fotky sú priamo z Capital Clubu.",
+prL:"Program",prH:"Čo sa tu <em>deje</em>",evP:"Rozlúčka s rokom v hotelovom klube. Silvester 2022 tu hrali Cigánski diabli, tento rok program ešte doplníme<i class=\"uv\" title=\"Ukážkový event, podnik ho potvrdí\">*</i>.",
+dd:"dní",hh:"hod",mm:"min",ss:"sek",weekly:"Každý víkend: eventy a koncerty. Vstupenky a stoly na tel. 0918 110 531.",b4:"Objednať miesta",arH:"Z archívu Capitalu",
+hoL:"Viac než bar",hoH:"Hotel <em>Capital</em>, od roku 1933",hoP:"Capital Club je srdce hotela v centre Nitry. Pod jednou strechou nájdeš bar, reštauráciu, ubytovanie, wellness aj miesto na svadbu.",
+hoQ:"„Najkrajšie chvíle v živote sú tie, kedy cítite, že ste v správnom čase na správnom mieste.“ — Hotel Capital",
+h1h:"izieb a apartmánov",h1p:"Štandard, podkrovné, trojlôžkové izby aj apartmány pár krokov od Nitrianskeho hradu.",h2h:"wellness",h2p:"Bazén, vírivka a fínska sauna, k tomu fitness.",
+h3h:"hostí na svadbe",h3p:"Sála do 50 hostí, sobáš priamo v hoteli, kostoly 2 až 6 minút pešo.",h4h:"recepcia",h4p:"Oslavy a firemné akcie: <a href=\"tel:+421910618258\">+421 910 618 258</a>",
+gaL:"Galéria",gaH:"Zblízka",koL:"Kontakt",koH:"Farská 16. <em>Vidíme sa.</em>",hNote:"Hotelová recepcia je otvorená nonstop.",adr:"Adresa",tel:"Bar a reštaurácia",tel2:"Eventy a vstupenky",
+foot:"Capital Club &amp; Restaurant · Hotel Capital Nitra<br><span class=\"uv\">*</span> údaj treba overiť s podnikom",close:"Zavrieť ✕",
+open:"Otvorené",closed:"Zatvorené",until:"do 01:00",opensAt:"otvárame o 18:00",left:"ešte",in:"o",today:"dnes",tomorrow:"zajtra",
+days:["Pondelok","Utorok","Streda","Štvrtok","Piatok","Sobota","Nedeľa"],next:"Najbližšie:",
+s18:"salónik sa otvára",s19:"čas na večeru",s21:"bar je v plnom prúde",s22:"víkendová noc",s01:"zatvárame",sClosed:"teraz zatvorené",
+evN:"Silvester v Capitali",
+ar:[["17. – 18. 3. 2023","Jozefovská párty","Jozef Patkoló","20:00 – 02:00"],["14. 2. 2023","Valentín v Hoteli Capital","Jozef Patkoló","20:00 – 04:00"],["31. 12. 2022","Silvester 2022","Cigánski diabli","20:00 – 04:00"],["7. 5. 2022","Party Hotela Capital","lucynelle11 b2b Emphatiq, support daviazyzz","21:00 – 03:00"],["október 2021","Retro party, piatok a sobota","DJ Scorpio – Vlado, oldies z bývalého retro baru","PI + SO"]]},
+en:{call:"Call",kick:"Hotel Capital · Farská 16 · Nitra",lede:"A lobby bar in the historic heart of Nitra. Armchairs, lamps, a good drink and live music at weekends.",b1:"Book a table",b2:"Directions",b3:"Events",daily:"Every day",nextL:"Next up",
+nocL:"One evening at Capital",nocH:"There is a <em>clock</em> on the bar wall. This is its evening.",nitraNow:"Now in Nitra",
+c1h:"The lounge opens",c1p:"Leather armchairs, table lamps, wooden floors. An after-work drink, a catch-up with friends or a quiet corner for two.",
+c2h:"Dinner",c2p:"The kitchen cooks until late. In 2022 it served traditional Ukrainian dishes by chefs Volodymyr and Vasyl<i class=\"uv\" title=\"From their 2022 Instagram, current menu to be confirmed\">*</i>.",
+c3h:"The bar lights up",c3p:"Cocktails, wine, beer and premium spirits in crystal. Not sure what you feel like? The bartender will help.",
+c4h:"Weekends: live acts, DJs, retro",c4p:"Weekends at Capital Club belong to events and concerts. Lasers on the brick wall, retro hits, jazz, blues and big New Year's Eve nights.",
+c5h:"Good night, Nitra",c5p:"The lights on Farská go out. Not ready to go home? The hotel upstairs has 45 rooms and suites.",
+pnH:"Walk through the bar",pnP:"Brick wall, gold columns, chandeliers and the clock this website is built around. Every photo is from Capital Club.",
+prL:"Events",prH:"What's <em>on</em>",evP:"Say goodbye to the year in the hotel club. In 2022 Cigánski diabli played here; this year's line-up is still to be announced<i class=\"uv\" title=\"Sample event, to be confirmed by the venue\">*</i>.",
+dd:"days",hh:"hrs",mm:"min",ss:"sec",weekly:"Every weekend: events and concerts. Tickets and tables: 0918 110 531.",b4:"Reserve seats",arH:"From the Capital archive",
+hoL:"More than a bar",hoH:"Hotel <em>Capital</em>, since 1933",hoP:"Capital Club is the heart of a hotel in central Nitra. One roof, with a bar, restaurant, rooms, wellness and a wedding venue.",
+hoQ:"“The most beautiful moments in life are when you feel you are in the right place at the right time.” — Hotel Capital",
+h1h:"rooms and suites",h1p:"Standard, attic and triple rooms plus suites, a short walk from Nitra Castle.",h2h:"wellness",h2p:"Pool, hot tub and Finnish sauna, plus a gym.",
+h3h:"wedding guests",h3p:"A hall for up to 50 guests, civil ceremonies in the hotel, churches 2 to 6 minutes away on foot.",h4h:"reception",h4p:"Parties and company events: <a href=\"tel:+421910618258\">+421 910 618 258</a>",
+gaL:"Gallery",gaH:"Up close",koL:"Contact",koH:"Farská 16. <em>See you there.</em>",hNote:"Hotel reception is open around the clock.",adr:"Address",tel:"Bar & restaurant",tel2:"Events & tickets",
+foot:"Capital Club &amp; Restaurant · Hotel Capital Nitra<br><span class=\"uv\">*</span> to be confirmed with the venue",close:"Close ✕",
+open:"Open",closed:"Closed",until:"until 1 am",opensAt:"opens at 6 pm",left:"",in:"in",today:"today",tomorrow:"tomorrow",
+days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],next:"Next:",
+s18:"the lounge opens",s19:"dinner time",s21:"the bar is in full swing",s22:"weekend night",s01:"closing time",sClosed:"closed now",
+evN:"New Year's Eve at Capital",
+ar:[["17–18 Mar 2023","St Joseph's Party","Jozef Patkoló","8 pm – 2 am"],["14 Feb 2023","Valentine's at Hotel Capital","Jozef Patkoló","8 pm – 4 am"],["31 Dec 2022","New Year's Eve 2022","Cigánski diabli","8 pm – 4 am"],["7 May 2022","Hotel Capital Party","lucynelle11 b2b Emphatiq, support daviazyzz","9 pm – 3 am"],["October 2021","Retro party, Friday & Saturday","DJ Scorpio – Vlado, oldies from Nitra's former retro bar","FRI + SAT"]]},
+uk:{call:"Подзвонити",kick:"Hotel Capital · Фарска 16 · Нітра",lede:"Лобі-бар в історичному серці Нітри. Крісла, лампи, добрий напій, а на вихідних жива музика.",b1:"Забронювати стіл",b2:"Маршрут",b3:"Програма",daily:"Щодня",nextL:"Найближче",
+nocL:"Один вечір у Capital",nocH:"На стіні бару висить <em>годинник</em>. Ось його вечір.",nitraNow:"Зараз у Нітрі",
+c1h:"Відчиняємо салон",c1p:"Шкіряні крісла, настільні лампи, дерев’яна підлога. Перший напій після роботи, зустріч із друзями або тихий куточок для двох.",
+c2h:"Вечеря",c2p:"Кухня працює до пізнього вечора. У 2022 році тут готували традиційну українську кухню шеф-кухарі Володимир і Василь<i class=\"uv\" title=\"За Instagram 2022 року, актуальне меню треба уточнити\">*</i>.",
+c3h:"Бар оживає",c3p:"Коктейлі, вино, пиво й преміальні напої в кришталі. Не знаєш, чого хочеш? Бармен порадить.",
+c4h:"Вихідні: концерт, DJ, ретро",c4p:"Вихідні в Capital Club належать подіям і концертам. Лазери на цегляній стіні, ретро-хіти, джаз, блюз і великі новорічні ночі.",
+c5h:"На добраніч, Нітро",c5p:"Вогні на Фарській гаснуть. Не хочеш додому? Нагорі в готелі 45 номерів і апартаментів.",
+pnH:"Пройдися баром",pnP:"Цегляна стіна, золоті колони, люстри й годинник, навколо якого побудований цей сайт. Усі фото з Capital Club.",
+prL:"Програма",prH:"Що тут <em>відбувається</em>",evP:"Проводь старий рік у готельному клубі. У 2022 році тут грали Cigánski diabli, програму цього року ще оголосимо<i class=\"uv\" title=\"Приклад події, заклад має підтвердити\">*</i>.",
+dd:"днів",hh:"год",mm:"хв",ss:"сек",weekly:"Щовихідних: події та концерти. Квитки й столи: 0918 110 531.",b4:"Замовити місця",arH:"З архіву Capital",
+hoL:"Більше, ніж бар",hoH:"Готель <em>Capital</em>, з 1933 року",hoP:"Capital Club — серце готелю в центрі Нітри. Під одним дахом бар, ресторан, номери, велнес і місце для весілля.",
+hoQ:"«Найкращі миті в житті — коли відчуваєш, що ти в правильний час у правильному місці.» — Hotel Capital",
+h1h:"номерів і апартаментів",h1p:"Стандартні, мансардні й тримісні номери та апартаменти за кілька кроків від Нітранського замку.",h2h:"велнес",h2p:"Басейн, джакузі й фінська сауна, а також фітнес.",
+h3h:"гостей на весіллі",h3p:"Зала до 50 гостей, реєстрація шлюбу прямо в готелі, храми за 2–6 хвилин пішки.",h4h:"рецепція",h4p:"Свята й корпоративи: <a href=\"tel:+421910618258\">+421 910 618 258</a>",
+gaL:"Галерея",gaH:"Зблизька",koL:"Контакти",koH:"Фарска 16. <em>До зустрічі.</em>",hNote:"Рецепція готелю працює цілодобово.",adr:"Адреса",tel:"Бар і ресторан",tel2:"Події та квитки",
+foot:"Capital Club &amp; Restaurant · Hotel Capital Nitra<br><span class=\"uv\">*</span> дані треба уточнити в закладі",close:"Закрити ✕",
+open:"Відчинено",closed:"Зачинено",until:"до 01:00",opensAt:"відчиняємо о 18:00",left:"ще",in:"через",today:"сьогодні",tomorrow:"завтра",
+days:["Понеділок","Вівторок","Середа","Четвер","П’ятниця","Субота","Неділя"],next:"Найближче:",
+s18:"салон відчиняється",s19:"час вечері",s21:"бар у розпалі",s22:"вихідна ніч",s01:"зачиняємося",sClosed:"зараз зачинено",
+evN:"Новий рік у Capital",
+ar:[["17–18.03.2023","Йосипова вечірка","Jozef Patkoló","20:00 – 02:00"],["14.02.2023","День закоханих у Hotel Capital","Jozef Patkoló","20:00 – 04:00"],["31.12.2022","Новий рік 2022","Cigánski diabli","20:00 – 04:00"],["07.05.2022","Вечірка Hotel Capital","lucynelle11 b2b Emphatiq, support daviazyzz","21:00 – 03:00"],["жовтень 2021","Ретро-вечірка, п’ятниця й субота","DJ Scorpio – Vlado, олдіс із колишнього ретро-бару","ПТ + СБ"]]}
+};
+const POST=["img/p_jozef.webp","img/p_valentin.webp","img/p_silvester.webp","img/laser_s.webp","img/dj_s.webp"];
+const EV={d:new Date('2026-12-31T20:00:00+01:00')};
+let L='sk';
+try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('cap_lang');L=(q&&T[q])?q:(s&&T[s])?s:'sk';}catch(e){}
+
+function nitra(){ // returns {d:weekday 0=Mon, h, m, s, ms}
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value;const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday'));
+  return {d:wd,h:+g('hour')%24,m:+g('minute'),s:+g('second')};
+}
+const pad=n=>String(n).padStart(2,'0');
+function dur(min){const h=Math.floor(min/60),m=min%60;return (h?h+' h ':'')+m+' min'}
+
+function setLang(l){
+  L=l;document.documentElement.lang=l==='uk'?'uk':l;
+  try{localStorage.setItem('cap_lang',l)}catch(e){}
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(v==null)return; if(el.hasAttribute('data-html'))el.innerHTML=v; else el.textContent=v;});
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.getElementById('evN').textContent=T[l].evN;
+  const dt=EV.d;document.getElementById('evD').textContent=(l==='en'?'31 Dec 2026':'31. 12. 2026')+' · 20:00 – 04:00';
+  rows();hours();tick();
+}
+function rows(){
+  const R=document.getElementById('rows');R.innerHTML='';
+  T[L].ar.forEach((a,i)=>{const el=document.createElement('div');el.className='row';el.dataset.p=POST[i];
+    el.innerHTML=`<img class="thumb" src="${POST[i]}" alt="" loading="lazy"><div class="dt">${a[0]}</div><div><div class="nm">${a[1]}</div><div class="who">${a[2]}</div></div><div class="hr">${a[3]}</div>`;R.appendChild(el);});
+  bindPeek();
+}
+function hours(){
+  const n=nitra();const t=document.getElementById('hours');
+  t.innerHTML=T[L].days.map((d,i)=>`<tr class="${i===n.d?'today':''}"><td>${d}</td><td>18:00 – 01:00</td></tr>`).join('');
+}
+function tick(){
+  const n=nitra(),t=T[L];const mins=n.h*60+n.m;const isOpen=n.h>=18||n.h<1;
+  let small,big;
+  if(isOpen){const left=(n.h>=18?(24*60+60)-mins:60-mins);small=t.open+' · '+t.until;big=(t.left?t.left+' ':'')+dur(left);}
+  else{const to=18*60-mins;small=t.closed+' · '+t.opensAt;big=t.in+' '+dur(to);}
+  document.querySelectorAll('#st,#plSt').forEach(e=>e.classList.toggle('open',isOpen));
+  document.getElementById('stTxt').textContent=small+(innerWidth>1100?' · '+big:'');
+  document.getElementById('plStTxt').textContent=small;document.getElementById('plBig').textContent=big;
+  // event
+  const ms=EV.d-new Date();const nx=t.evN+' · '+(L==='en'?'31 Dec':'31. 12.');
+  document.getElementById('nextTop').innerHTML=t.next+' <b>'+nx+'</b><span class="uv">*</span>';
+  document.getElementById('plNext').textContent=nx;
+  if(ms>0){const s=Math.floor(ms/1000);cdD.textContent=Math.floor(s/86400);cdH.textContent=Math.floor(s%86400/3600);cdM.textContent=Math.floor(s%3600/60);cdS.textContent=s%60;}
+  document.getElementById('capT').textContent=pad(n.h)+':'+pad(n.m);
+  document.getElementById('capS').textContent=!isOpen?t.sClosed:n.h<19?t.s18:n.h<21?t.s19:n.h<22||(n.d<4)?t.s21:n.h===0?t.s01:t.s22;
+  if(!clockScrub)setHands(n.h,n.m,n.s);
+}
+
+/* ---------- SVG clock (modelled on their bar wall clock) ---------- */
+const NS='http://www.w3.org/2000/svg';const svg=document.getElementById('clock');let clockScrub=false;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+(function build(){
+  el('circle',{cx:200,cy:200,r:196,fill:'#1d140c',stroke:'#c9a45c','stroke-width':4});
+  el('circle',{cx:200,cy:200,r:184,fill:'#efe4cf'});
+  el('circle',{cx:200,cy:200,r:184,fill:'none',stroke:'#2a1d13','stroke-width':2});
+  // open hours arc 6 -> 1 (18:00 -> 01:00), 210 degrees clockwise from 180deg
+  const R=170,a0=180,a1=390;const pt=a=>[200+R*Math.sin(a*Math.PI/180),200-R*Math.cos(a*Math.PI/180)];
+  const [x0,y0]=pt(a0),[x1,y1]=pt(a1);
+  el('path',{d:`M${x0} ${y0} A${R} ${R} 0 1 1 ${x1} ${y1}`,fill:'none',stroke:'#c9a45c','stroke-width':10,opacity:.85});
+  const num=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?176:168;el('line',{x1:200+r1*Math.sin(a),y1:200-r1*Math.cos(a),x2:200+182*Math.sin(a),y2:200-182*Math.cos(a),stroke:'#2a1d13','stroke-width':i%5?1.2:3});}
+  num.forEach((n,i)=>{const a=i*30*Math.PI/180;const t=el('text',{x:200+138*Math.sin(a),y:200-138*Math.cos(a)+9,'text-anchor':'middle','font-family':'Forum, Georgia, serif','font-size':i%3?24:30,fill:'#1a120b'});t.textContent=n;});
+  const tx=el('text',{x:200,y:120,'text-anchor':'middle','font-family':'Forum, Georgia, serif','font-size':15,fill:'#7a5a2a','letter-spacing':'3'});tx.textContent='CAPITAL';
+  const tx2=el('text',{x:200,y:292,'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':11,fill:'#7a5a2a','letter-spacing':'2'});tx2.textContent='SINCE 1933';
+  window.hH=el('line',{x1:200,y1:214,x2:200,y2:110,stroke:'#1a120b','stroke-width':9,'stroke-linecap':'round'});
+  window.hM=el('line',{x1:200,y1:222,x2:200,y2:62,stroke:'#1a120b','stroke-width':5,'stroke-linecap':'round'});
+  window.hS=el('line',{x1:200,y1:230,x2:200,y2:52,stroke:'#9a5636','stroke-width':2});
+  el('circle',{cx:200,cy:200,r:9,fill:'#c9a45c',stroke:'#1a120b','stroke-width':2});
+})();
+function setHands(h,m,s){hH.setAttribute('transform',`rotate(${(h%12)*30+m*.5} 200 200)`);hM.setAttribute('transform',`rotate(${m*6+(s||0)*.1} 200 200)`);hS.setAttribute('transform',`rotate(${(s||0)*6} 200 200)`);hS.style.opacity=clockScrub?0:1;}
+
+/* ---------- gallery + lightbox ---------- */
+const G=['kokteil','lampa','poharovy','drink_cerveny','vino2','shaker','kristal2','vino','luster','drink_cerveny2','p_valentin','p_jozef'];
+const gal=document.getElementById('gal');
+G.forEach(g=>{const b=document.createElement('button');b.innerHTML=`<img loading="lazy" src="img/${g}.webp" alt="Capital Club">`;b.onclick=()=>openLb(`img/${g}.webp`);gal.appendChild(b);});
+const lb=document.getElementById('lb'),fl=document.getElementById('flash');
+function openLb(src){lb.querySelector('img').src=src;fl.animate([{opacity:.9},{opacity:0}],{duration:420,easing:'ease-out'});lb.classList.add('on');}
+lb.onclick=e=>{if(e.target!==lb.querySelector('img'))lb.classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* ---------- poster peek ---------- */
+const peek=document.getElementById('peek');
+function bindPeek(){document.querySelectorAll('.row').forEach(r=>{r.onmouseenter=()=>{peek.querySelector('img').src=r.dataset.p;peek.classList.add('on')};r.onmouseleave=()=>peek.classList.remove('on');});}
+addEventListener('mousemove',e=>{peek.style.left=e.clientX+150+'px';peek.style.top=e.clientY+'px';});
+
+/* ---------- cursor ---------- */
+const cur=document.getElementById('cur');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.body.classList.add('cur');let x=0,y=0,cx=0,cy=0;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;cur.style.opacity=1;});
+  document.addEventListener('mouseleave',()=>cur.style.opacity=0);
+  (function f(){cx+=(x-cx)*.35;cy+=(y-cy)*.35;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)})();
+  document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.row')));}
+
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(L);setInterval(tick,1000);
+
+/* ---------- motion ---------- */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{
+  if(!window.gsap||!window.ScrollTrigger)throw 0;
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bar'))})}}));}
+  const mm=gsap.matchMedia();
+  // hero sign pans slowly
+  mm.add('(min-width:901px)',()=>{gsap.to('#heroImg',{scale:1.08,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});});
+  // clock scrub through chapters
+  const chs=[...document.querySelectorAll('.ch')];
+  const toMin=c=>{let h=+c.dataset.h;if(h<12)h+=24;return h*60+ +c.dataset.m};
+  chs.forEach((c,i)=>{
+    const a=toMin(c),b=chs[i+1]?toMin(chs[i+1]):a+20;
+    ScrollTrigger.create({trigger:c,start:'top 60%',end:'bottom 60%',
+      onUpdate:s=>{clockScrub=true;const v=a+(b-a)*s.progress;setHands(Math.floor(v/60)%24,v%60,0);},
+      onLeave:()=>{if(i===chs.length-1){clockScrub=false;tick()}},onLeaveBack:()=>{if(i===0){clockScrub=false;tick()}}});
+    gsap.from(c.querySelectorAll('h3,p,.ph,.duo'),{y:30,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 75%'}});
+  });
+  // panorama horizontal
+  const strip=document.getElementById('pstrip'),pp=document.getElementById('pprog');
+  const dist=()=>strip.scrollWidth-innerWidth;
+  gsap.to(strip,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#pano',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,
+    onUpdate:s=>pp.textContent=Math.round(s.progress*100)+' %'}});
+  // reveals
+  gsap.utils.toArray('.rv').forEach(e=>gsap.to(e,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 85%'}}));
+  gsap.from('.row',{opacity:0,x:-20,stagger:.06,duration:.7,scrollTrigger:{trigger:'#rows',start:'top 80%'}});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}catch(e){document.body.classList.add('nogsap');}
+</script>
+</body>
+</html>

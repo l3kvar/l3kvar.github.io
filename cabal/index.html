@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cabal Club Pezinok · piatok a sobota 22:00 – 04:00</title>
+<meta name="description" content="Cabal Club, nočný tanečný klub v centre Pezinka. Piatok a sobota 22:00 – 04:00, vstup do polnoci zdarma. Jesenského 4, Pezinok. Rezervácie 0949 214 551.">
+<meta property="og:title" content="Cabal Club Pezinok">
+<meta property="og:description" content="Piatok a sobota 22:00 – 04:00. Vstup do polnoci neplatíš.">
+<meta property="og:image" content="img/bar_modry.webp">
+<meta name="theme-color" content="#120c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120c0f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23c9a464'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Geologica:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+:root{
+  --ink:#120c0f;--ink2:#1b1216;--wine:#5c1a2c;--wine2:#3d111d;--gold:#c9a464;--gold2:#8f733f;
+  --ice:#5cc2ff;--paper:#efe5d3;--txt:#efe7dc;--mute:#a99a8f;--line:rgba(201,164,100,.28);
+  --bar:48px;--pad:clamp(16px,4vw,56px);
+  --disp:'Forum','Times New Roman',serif;--sans:'Geologica',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--txt);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 8px)}
+body{background:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.55;overflow-x:hidden;font-size:16px}
+img,video,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono)}
+.unv{color:var(--gold);font-weight:700;margin-left:2px}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:14px;padding:0 var(--pad);background:rgba(18,12,15,.92);border-bottom:1px solid var(--line);font-size:13px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.st{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:#7a6a63;flex:none}
+.dot.on{background:#4fe08a;box-shadow:0 0 0 4px rgba(79,224,138,.18);animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 7px rgba(79,224,138,0)}}
+.nx{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.nx b{color:var(--txt);font-weight:500}
+.tnav{display:flex;gap:18px}
+.tnav a{color:var(--mute);transition:color .2s}.tnav a:hover{color:var(--gold)}
+.callb{border:1px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:99px;white-space:nowrap;font-weight:500;transition:.2s}
+.callb:hover{background:var(--gold);color:var(--ink)}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:2px}
+.langs button{font-family:var(--mono);font-size:11px;padding:4px 7px;border-radius:99px;color:var(--mute)}
+.langs button.on{background:var(--gold);color:var(--ink)}
+@media(max-width:1100px){.tnav{display:none}}
+@media(max-width:760px){
+  :root{--bar:76px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"st call" "nx langs";align-content:center;row-gap:6px;column-gap:10px;padding-top:6px;padding-bottom:6px}
+  .st{grid-area:st;min-width:0;overflow:hidden}.st span:last-child{overflow:hidden;text-overflow:ellipsis}.callb{grid-area:call;padding:4px 10px;justify-self:end}
+  .nx{grid-area:nx;min-width:0}.langs{grid-area:langs;justify-self:end}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 40px) var(--pad) 48px;display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+#ball{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;max-width:640px}
+.logo{width:min(360px,72vw);height:auto;margin-bottom:26px}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(34px,5.4vw,72px);line-height:1.02;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.sub{margin-top:16px;color:#cfc3b8;font-size:clamp(16px,1.5vw,19px);max-width:520px}
+.mid{margin-top:30px;display:inline-flex;flex-direction:column;gap:6px;border:1px solid var(--line);padding:16px 20px 18px;border-radius:4px;background:rgba(18,12,15,.72)}
+.mid small{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cd{display:flex;gap:14px;font-family:var(--mono)}
+.cd i{font-style:normal;display:flex;flex-direction:column;align-items:flex-start}
+.cd b{font-size:clamp(30px,4.2vw,50px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--mute);margin-top:4px}
+.midn{font-size:14px;color:#cfc3b8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;border:1px solid var(--line);padding:5px 11px;border-radius:99px;color:#d8ccc0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:500;font-size:15px;transition:.2s}
+.btn.g{background:var(--gold);color:var(--ink)}.btn.g:hover{background:var(--paper)}
+.btn.o{border:1px solid var(--txt)}.btn.o:hover{border-color:var(--gold);color:var(--gold)}
+.scrollhint{display:none}
+@media(max-height:540px) and (min-width:600px){.hero-in{max-width:56vw}.logo{width:200px;margin-bottom:14px}.hero h1{font-size:34px}.mid{margin-top:18px}}
+@media(max-width:1100px) and (orientation:portrait){.hero{align-items:flex-start;padding-top:calc(var(--bar) + min(58vw,330px) + 10px)}}
+@media(max-width:760px){
+  .hero{align-items:flex-start;padding-top:calc(var(--bar) + min(58vw,330px) + 10px)}
+  .logo{width:min(230px,60vw);margin-bottom:18px}
+}
+
+/* ---------- sections ---------- */
+section.s{padding:clamp(70px,10vw,130px) var(--pad);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:26px;height:1px;background:var(--gold)}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(36px,5.6vw,76px);line-height:1;margin-top:14px;letter-spacing:-.01em}
+.lead{color:#cfc3b8;max-width:560px;margin-top:16px;font-size:17px}
+.rv{opacity:0;transform:translateY(28px)}
+.no-js .rv{opacity:1;transform:none}
+
+/* ---------- night timeline ---------- */
+#noc{background:var(--wine2)}
+.tl{margin-top:54px;position:relative}
+.tl-bar{position:relative;height:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tl-free{position:absolute;left:0;top:0;bottom:0;width:33.333%;background:var(--gold);color:var(--ink);display:flex;align-items:center;padding:0 14px;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden}
+.tl-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:10px}
+.tl-now{position:absolute;top:-14px;bottom:-14px;width:2px;background:var(--ice);display:none;z-index:2}
+.tl-now::after{content:attr(data-l);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--ice);white-space:nowrap}
+.tl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+.tl-steps div{border-top:1px solid var(--gold);padding-top:14px}
+.tl-steps b{font-family:var(--mono);color:var(--gold);font-size:13px;display:block}
+.tl-steps h3{font-family:var(--disp);font-weight:400;font-size:26px;margin:4px 0 6px;line-height:1.1}
+.tl-steps p{color:#cfc3b8;font-size:15px}
+.tl-off{margin-top:22px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.tl-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.tl-steps{grid-template-columns:1fr;gap:20px}.tl-free{font-size:12px;padding:0 8px}}
+
+/* ---------- program ---------- */
+.prog{margin-top:44px;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);position:relative}
+.ev-d small{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.ev-d b{font-family:var(--disp);font-weight:400;font-size:44px;line-height:1;white-space:nowrap}
+.ev.wk .ev-d b{font-size:26px}
+@media(max-width:760px){.ev.wk .ev-d b{font-size:17px;white-space:normal}}
+.ev.today .ev-d small::after{content:" · " attr(data-today);color:var(--ice)}
+.ev-n{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+.ev-q{color:#cfc3b8;font-size:15px;margin-top:4px;max-width:560px}
+.ev-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ev-r b{font-weight:500}
+.badge{font-family:var(--mono);font-size:11px;border:1px solid var(--gold);color:var(--gold);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.ev.tbc .ev-n,.ev.tbc .ev-d b{color:#cbbcae}
+.ev-post{position:absolute;right:220px;top:50%;width:170px;aspect-ratio:1088/1344;transform:translateY(-50%) rotate(-3deg) scale(.9);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1);z-index:3;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.ev-post img{width:100%;height:100%;object-fit:cover}
+@media(hover:hover) and (pointer:fine){.ev:hover .ev-post{opacity:1;transform:translateY(-50%) rotate(-3deg) scale(1)}}
+.ev-th{display:none}
+.pnote{margin-top:18px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){
+  .ev{grid-template-columns:74px 1fr;gap:14px}
+  .ev-d b{font-size:32px}
+  .ev-r{grid-column:2;align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap}
+  .ev-post{display:none}
+  .ev.hasp{grid-template-columns:74px 1fr 64px}
+  .ev.hasp .ev-th{display:block;grid-column:3;grid-row:1/3;width:64px;aspect-ratio:1088/1344;object-fit:cover;align-self:start}
+}
+
+/* ---------- jukebox ---------- */
+#jukebox{background:var(--ink2)}
+.jb{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,64px);margin-top:48px;align-items:start}
+.strips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:#2a1d1a;padding:14px;border-radius:6px;border:1px solid #4a3828}
+.strip{display:grid;grid-template-columns:46px 1fr;text-align:left;background:var(--paper);color:#2a1a14;border-radius:3px;overflow:hidden;min-height:64px;transition:transform .15s}
+.strip:hover{transform:translateY(-2px)}
+.strip .code{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:14px;background:var(--wine);color:var(--paper)}
+.strip .tt{padding:8px 10px;display:flex;flex-direction:column;justify-content:center;border-left:3px double #b8a07a}
+.strip .tt b{font-family:var(--disp);font-weight:400;font-size:18px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.strip .tt i{font-style:normal;font-size:12px;color:#6b5546;border-top:1px dashed #b8a07a;margin-top:4px;padding-top:3px}
+.strip.on{outline:2px solid var(--gold);outline-offset:2px}
+.strip.on .code{background:var(--gold);color:var(--ink)}
+.player{position:sticky;top:calc(var(--bar) + 24px)}
+.deck{position:relative;aspect-ratio:1;max-width:440px;margin:0 auto}
+.disc{position:absolute;inset:0;border-radius:50%;background:#0b0809;box-shadow:inset 0 0 0 1px #2c2226;animation:spin 2.4s linear infinite;animation-play-state:paused}
+.disc::before{content:"";position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0b0809 0 2px,#17121399 2px 3px)}
+.disc.play{animation-play-state:running}
+.lab{position:absolute;inset:31%;border-radius:50%;overflow:hidden;background:var(--wine);border:3px solid var(--gold)}
+.lab img{width:100%;height:100%;object-fit:cover}
+.hole{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--ink2);border:2px solid var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;right:-4%;top:-2%;width:46%;height:60%;pointer-events:none}
+.pinfo{margin-top:22px;max-width:440px;margin-left:auto;margin-right:auto}
+.pinfo .pc{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.12em}
+.pinfo h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.05;margin:6px 0 8px}
+.pinfo p{color:#cfc3b8;font-size:15px}
+.pinfo .pl{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.genres{margin-top:30px;font-family:var(--mono);font-size:13px;color:var(--mute);line-height:1.9}
+@media(max-width:900px){.jb{grid-template-columns:1fr}.player{position:relative;top:0;order:-1}.deck{max-width:300px}}
+@media(max-width:600px){.strips{gap:6px;padding:8px}.strip{grid-template-columns:30px 1fr;min-height:54px}.strip .code{font-size:11px}.strip .tt{padding:6px 7px}.strip .tt b{font-size:14px}.strip .tt i{font-size:10px}.deck{max-width:230px}}
+
+/* ---------- bar ---------- */
+#bar{background:var(--ink);padding-left:0;padding-right:0}
+.barhead{padding:0 var(--pad)}
+.barimg{margin-top:44px;position:relative;height:min(82vh,760px);overflow:hidden}
+.barimg img{width:100%;height:118%;object-fit:cover;object-position:50% 60%}
+.barimg figcaption{position:absolute;left:var(--pad);bottom:20px;font-family:var(--mono);font-size:12px;color:#e8f6ff;background:rgba(18,12,15,.7);padding:6px 10px}
+.bargrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(18px,3vw,40px);padding:48px var(--pad) 0;max-width:1340px;margin:0 auto}
+.blist{list-style:none}
+.blist li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.blist li b{font-family:var(--mono);color:var(--ice);font-weight:400;font-size:13px;padding-top:3px}
+.bph{aspect-ratio:4/5;overflow:hidden;border-radius:2px}
+.bph img{width:100%;height:100%;object-fit:cover}
+.bnote{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.bargrid{grid-template-columns:1fr 1fr}.bargrid .blist-w{grid-column:1/-1}.barimg{height:56vh}}
+
+/* ---------- parket ---------- */
+#parket{background:var(--wine2)}
+.pk{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:clamp(28px,5vw,80px);margin-top:48px;align-items:start}
+.phone{border:10px solid #0b0809;border-radius:34px;overflow:hidden;aspect-ratio:9/16;background:#000;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone video{width:100%;height:100%;object-fit:cover}
+.vcap{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:12px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(150px,16vw,240px);gap:10px}
+.ph figure{overflow:hidden;cursor:zoom-in;position:relative;background:#000}
+.ph figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ph figure:hover img{transform:scale(1.05)}
+.ph .a{grid-row:span 2}.ph .b{grid-row:span 2}.ph .e{grid-column:1/-1}
+@media(max-width:860px){.pk{grid-template-columns:1fr}.phone{max-width:300px;margin:0 auto}.ph{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}.ph .e{grid-column:1/-1}}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,7,8,.96);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:88vh;max-width:92vw;object-fit:contain}
+.lb button{position:absolute;color:var(--txt);font-family:var(--mono);font-size:14px;padding:12px}
+.lb .x{top:10px;right:14px}.lb .p{left:6px;top:50%}.lb .n{right:6px;top:50%}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90}
+.flash.go{animation:fl .45s ease-out}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+
+/* ---------- info ---------- */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:48px}
+.card h3{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours li.off{color:#7d6f67}
+.hours li.today{color:var(--txt);font-weight:500}
+.hours li.today span:first-child::before{content:"● ";color:var(--ice)}
+.addr{font-family:var(--disp);font-size:30px;line-height:1.1}
+.card p{color:#cfc3b8;font-size:15px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{border:1px solid var(--line);padding:8px 13px;border-radius:99px;font-size:14px;transition:.2s}
+.links a:hover{border-color:var(--gold);color:var(--gold)}
+.taxi{margin-top:26px;border:1px solid var(--gold);padding:14px 16px;border-radius:4px}
+.taxi b{font-family:var(--mono);font-size:20px;color:var(--gold);display:block;margin-top:4px}
+.faq{margin-top:56px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-family:var(--disp);font-size:24px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--gold)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px;color:#cfc3b8;max-width:680px}
+@media(max-width:900px){.info{grid-template-columns:1fr 1fr}.info .card:last-child{grid-column:1/-1}}
+@media(max-width:600px){.info{grid-template-columns:1fr}.faq summary{font-size:20px}}
+
+footer{padding:48px var(--pad) 60px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;font-size:14px;color:var(--mute)}
+footer img{width:150px;height:auto}
+footer .soc{display:flex;gap:16px}footer .soc a:hover{color:var(--gold)}
+
+/* ---------- cursor ---------- */
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:100;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s}
+#cur::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--gold)}
+#cur.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(201,164,100,.12)}
+.cc,.cc *{cursor:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<header class="top">
+  <div class="st"><span class="dot" id="dot"></span><span id="stx">…</span></div>
+  <div class="nx" id="nx"></div>
+  <nav class="tnav"><a href="#program" data-t="nProg">Program</a><a href="#jukebox" data-t="nJb">Jukebox</a><a href="#bar" data-t="nBar">Bar</a><a href="#parket" data-t="nPar">Parket</a><a href="#info" data-t="nInfo">Kontakt</a></nav>
+  <a class="callb" href="tel:+421949214551" data-t="callS">Rezervácia</a>
+  <div class="langs"><button data-l="sk">SK</button><button data-l="en">EN</button><button data-l="uk">UA</button></div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="ball" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <img class="logo" src="img/logo.png" alt="Cabal Club" width="700" height="418">
+    <h1 data-t="h1">Nočný tanečný klub v&nbsp;centre <em>Pezinka</em></h1>
+    <p class="sub" data-t="sub">Piatok a sobota od 22:00 do 04:00. Štýlový nefajčiarsky klub, dobrá hudba a zábava až do rána.</p>
+    <div class="mid">
+      <small id="cdl">…</small>
+      <div class="cd" id="cdn"><i><b>0</b><span>d</span></i><i><b>00</b><span>h</span></i><i><b>00</b><span>min</span></i><i><b>00</b><span>s</span></i></div>
+      <div class="midn" id="midn"></div>
+    </div>
+    <div class="chips"><span data-t="c1">Vstup do polnoci 0 €</span><span data-t="c2">Nefajčiarsky klub</span><span data-t="c3">Jesenského 4, Pezinok</span></div>
+    <div class="cta"><a class="btn g" href="tel:+421949214551" data-t="cta1">Rezervovať stôl</a><a class="btn o" href="#program" data-t="cta2">Program víkendu</a></div>
+  </div>
+  <div class="scrollhint">22:00 → 04:00</div>
+</section>
+
+<section class="s" id="noc">
+  <div class="wrap">
+    <div class="kick rv" data-t="nocK">Jedna noc</div>
+    <h2 class="rv" data-t="nocH">Šesť hodín v Cabale</h2>
+    <p class="lead rv" data-t="nocP">Kým nie je polnoc, vstup je zadarmo. Potom sa parket zaplní a hrá sa až do štvrtej.</p>
+    <div class="tl rv">
+      <div class="tl-bar"><div class="tl-free" data-t="freeBand">22:00 – 24:00 · vstup zdarma</div><div class="tl-now" id="tlnow"></div></div>
+      <div class="tl-ticks"><span>22:00</span><span>23:00</span><span>00:00</span><span>01:00</span><span>02:00</span><span>03:00</span><span>04:00</span></div>
+    </div>
+    <div class="tl-off rv" id="tloff"></div>
+    <div class="tl-steps">
+      <div class="rv"><b>22:00</b><h3 data-t="s1h">Otvárame dvere</h3><p data-t="s1p">Prvé drinky pri modrom bare, kým sa partia zíde.</p></div>
+      <div class="rv"><b>00:00</b><h3 data-t="s2h">Polnoc</h3><p data-t="s2p">Do tejto chvíle vstup neplatíš. Kto prišiel skôr, má vyhraté.</p></div>
+      <div class="rv"><b>01:00 – 03:00</b><h3 data-t="s3h">Plný parket</h3><p data-t="s3p">Svetlá, dym a hity od popu po latino. DJ hrá to, na čo sa tancuje.</p></div>
+      <div class="rv"><b>04:00</b><h3 data-t="s4h">Posledná pieseň</h3><p data-t="s4p">A domov taxíkom: Premium Taxi Pezinok, 0910 22 66 00.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="program">
+  <div class="wrap">
+    <div class="kick rv" data-t="progK">Program</div>
+    <h2 class="rv" data-t="progH">Tento mesiac</h2>
+    <p class="lead rv" data-t="progP">Plagáty a line-up zverejňujeme na Instagrame zvyčajne v strede týždňa.</p>
+    <div class="prog" id="prog"></div>
+    <p class="pnote" data-t="pnote">* zatiaľ nepotvrdené, sleduj Instagram @cabalclubpezinok</p>
+  </div>
+</section>
+
+<section class="s" id="jukebox">
+  <div class="wrap">
+    <div class="kick rv" data-t="jbK">Music by JUKEBoX</div>
+    <h2 class="rv" data-t="jbH">Hudobný automat</h2>
+    <p class="lead rv" data-t="jbP">Vyber si platňu. Každá je večer, ktorý sa v Cabale naozaj konal.</p>
+    <div class="jb">
+      <div>
+        <div class="strips rv" id="strips"></div>
+        <div class="genres rv">EDM · Pop · R&amp;B / Hip-hop · SK/CZ · Rock · Latino</div>
+      </div>
+      <div class="player">
+        <div class="deck">
+          <div class="disc" id="disc"><div class="lab"><img id="jbimg" src="img/p_friday.webp" alt=""></div><div class="hole"></div></div>
+          <svg class="arm" viewBox="0 0 100 130" aria-hidden="true"><circle cx="78" cy="16" r="11" fill="#2a1d1a" stroke="#c9a464" stroke-width="2"/><path id="armp" d="M78 16 L70 96 L52 112" fill="none" stroke="#c9a464" stroke-width="4" stroke-linecap="round"/><rect x="44" y="106" width="14" height="10" rx="2" fill="#c9a464" transform="rotate(30 51 111)"/></svg>
+        </div>
+        <div class="pinfo"><div class="pc" id="jbc">A1</div><h3 id="jbt">Friday Party</h3><p id="jbd"></p><div class="pl" id="jbl"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="bar">
+  <div class="barhead wrap">
+    <div class="kick rv" data-t="barK">Bar</div>
+    <h2 class="rv" data-t="barH">Modrý bar</h2>
+    <p class="lead rv" data-t="barP">Stovky pohárov svietia na modro a za nimi je celá stena fliaš. Miešame drinky, nalievame klasiku a nealko máme tiež.</p>
+  </div>
+  <figure class="barimg"><img id="barimg" src="img/bar_modry.webp" alt="Bar v Cabal Clube" loading="lazy"><figcaption>CABAL · Jesenského 4</figcaption></figure>
+  <div class="bargrid">
+    <div class="blist-w">
+      <ul class="blist">
+        <li class="rv"><b>01</b><span data-t="b1">Miešané drinky a koktaily</span></li>
+        <li class="rv"><b>02</b><span data-t="b2">Absolut, Beefeater, Red Bull a ďalšie</span></li>
+        <li class="rv"><b>03</b><span data-t="b3">Stôl pre partiu? Zavolaj vopred na 0949 214 551.</span></li>
+        <li class="rv"><b>04</b><span><span data-t="b4">Večer vyjde približne na 15 – 45 € na osobu</span><span class="unv">*</span></span></li>
+      </ul>
+      <p class="bnote" data-t="bnote">* podľa hodnotení na Google</p>
+    </div>
+    <div class="bph rv"><img src="img/koktaily.webp" alt="Koktaily v Cabale" loading="lazy"></div>
+    <div class="bph rv"><img src="img/pohare.webp" alt="Poháre na bare" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="s" id="parket">
+  <div class="wrap">
+    <div class="kick rv" data-t="parK">Parket</div>
+    <h2 class="rv" data-t="parH">Parket o polnoci</h2>
+    <p class="lead rv" data-t="parP">Svetlá, dym, zrkadlová guľa a ľudia, ktorí prišli tancovať.</p>
+    <div class="pk">
+      <div class="rv"><div class="phone"><video id="vid" src="img/noc.mp4" poster="img/noc.jpg" muted loop playsinline preload="metadata"></video></div><div class="vcap" data-t="vcap">Techno Zone v Cabale · video @jeremy__clubber</div></div>
+      <div class="ph" id="ph">
+        <figure class="a rv" data-src="img/parket_dvojica.webp"><img src="img/parket_dvojica.webp" alt="Parket v Cabale" loading="lazy"></figure>
+        <figure class="b rv" data-src="img/parket_luce.webp"><img src="img/parket_luce.webp" alt="Svetlá na parkete" loading="lazy"></figure>
+        <figure class="c rv" data-src="img/gula.webp"><img src="img/gula.webp" alt="Zrkadlová guľa" loading="lazy"></figure>
+        <figure class="d rv" data-src="img/dj.webp"><img src="img/dj.webp" alt="DJ pult" loading="lazy"></figure>
+        <figure class="e rv" data-src="img/bar_modry.webp"><img src="img/bar_modry.webp" alt="Bar" loading="lazy" style="object-position:50% 70%"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="info">
+  <div class="wrap">
+    <div class="kick rv" data-t="infoK">Kontakt</div>
+    <h2 class="rv" data-t="infoH">Ako k nám</h2>
+    <div class="info">
+      <div class="card rv"><h3 data-t="hoursH">Otváracie hodiny</h3><ul class="hours" id="hours"></ul></div>
+      <div class="card rv"><h3 data-t="addrH">Adresa</h3><div class="addr">Jesenského 4<br>902 01 Pezinok</div><p data-t="addrP">V centre Pezinka, pár minút pešo od železničnej stanice.</p>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cabal+club+Jesenského+4+Pezinok" target="_blank" rel="noopener" data-t="navG">Navigovať</a><a href="https://waze.com/ul?ll=48.28389,17.26891&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div></div>
+      <div class="card rv"><h3 data-t="contH">Rezervácie</h3><div class="addr"><a href="tel:+421949214551">0949 214 551</a></div><p><a href="mailto:info@cabal.sk">info@cabal.sk</a></p>
+        <div class="links"><a href="https://www.instagram.com/cabalclubpezinok/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/cabalclubpezinok/" target="_blank" rel="noopener">Facebook</a></div>
+        <div class="taxi"><span data-t="taxiH">Taxi domov · Premium Taxi Pezinok, non-stop</span><a href="tel:+421910226600"><b>0910 22 66 00</b></a></div></div>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary data-t="q1">Koľko stojí vstup?</summary><p><span data-t="a1">Do polnoci neplatíš nič. Po polnoci podľa akcie.</span><span class="unv">*</span></p></details>
+      <details class="rv"><summary data-t="q2">Dá sa rezervovať stôl?</summary><p data-t="a2">Áno. Zavolaj na 0949 214 551 alebo napíš na info@cabal.sk.</p></details>
+      <details class="rv"><summary data-t="q3">Môžem vnútri fajčiť?</summary><p data-t="a3">Nie, Cabal je nefajčiarsky klub. Vzduch na parkete zostáva čistý.</p></details>
+      <details class="rv"><summary data-t="q4">Kde nájdem aktuálny program?</summary><p data-t="a4">Každý týždeň na Instagrame @cabalclubpezinok, na Facebooku a tu na stránke.</p></details>
+      <details class="rv"><summary data-t="q5">Ako sa dostanem domov?</summary><p data-t="a5">Premium Taxi Pezinok jazdí non-stop: 0910 22 66 00. Železničná stanica je pár minút pešo.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><img src="img/logo.png" alt="Cabal Club" width="700" height="418" loading="lazy"><p style="margin-top:14px" data-t="foot">Nočný tanečný klub · Jesenského 4, Pezinok</p></div>
+  <div class="soc"><a href="https://www.instagram.com/cabalclubpezinok/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/cabalclubpezinok/" target="_blank" rel="noopener">Facebook</a><a href="tel:+421949214551">0949 214 551</a></div>
+  <p style="width:100%;font-size:12px" data-t="unvN">Údaje označené * sme nevedeli overiť.</p>
+</footer>
+
+<div class="lb" id="lb"><button class="x" id="lbx">✕</button><button class="p" id="lbp">←</button><img id="lbi" alt=""><button class="n" id="lbn">→</button></div>
+<div class="flash" id="flash"></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- texts ---------------- */
+const T={
+sk:{nProg:'Program',nJb:'Jukebox',nBar:'Bar',nPar:'Parket',nInfo:'Kontakt',callS:'Rezervácia',
+ h1:'Nočný tanečný klub v&nbsp;centre <em>Pezinka</em>',sub:'Piatok a sobota od 22:00 do 04:00. Štýlový nefajčiarsky klub, dobrá hudba a zábava až do rána.',
+ c1:'Vstup do polnoci 0 €',c2:'Nefajčiarsky klub',c3:'Jesenského 4, Pezinok',cta1:'Rezervovať stôl',cta2:'Program víkendu',
+ open:'Otvorené do 04:00',closed:'Zatvorené · otvárame {d} o {t}',closedS:'Zatvorené · {d} {t}',next:'Najbližšie:',
+ cdA:'Do otvorenia',cdF:'Vstup zdarma ešte',cdL:'Do konca noci',
+ mA:'Otvárame {d} o {t}. Do polnoci vstup neplatíš.',mF:'Si tu pred polnocou? Vstup máš zadarmo.',mL:'Parket je plný, zatvárame o 04:00.',
+ u:['d','h','min','s'],today:'dnes',tomorrow:'zajtra',todayTag:'Dnes',
+ dIn:['v nedeľu','v pondelok','v utorok','v stredu','vo štvrtok','v piatok','v sobotu'],dS:['Ne','Po','Ut','St','Št','Pi','So'],
+ dL:['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'],cls:'zatvorené',
+ nocK:'Jedna noc',nocH:'Šesť hodín v Cabale',nocP:'Kým nie je polnoc, vstup je zadarmo. Potom sa parket zaplní a hrá sa až do štvrtej.',freeBand:'22:00 – 24:00 · vstup zdarma',
+ s1h:'Otvárame dvere',s1p:'Prvé drinky pri modrom bare, kým sa partia zíde.',s2h:'Polnoc',s2p:'Do tejto chvíle vstup neplatíš. Kto prišiel skôr, má vyhraté.',
+ s3h:'Plný parket',s3p:'Svetlá, dym a hity od popu po latino. DJ hrá to, na čo sa tancuje.',s4h:'Posledná pieseň',s4p:'A domov taxíkom: Premium Taxi Pezinok, 0910 22 66 00.',
+ nowL:'teraz',tlOff:'Najbližšia noc: {d} od {t}.',
+ progK:'Program',progH:'Tento mesiac',progP:'Plagáty a line-up zverejňujeme na Instagrame zvyčajne v strede týždňa.',pnote:'* zatiaľ nepotvrdené, sleduj Instagram @cabalclubpezinok',free:'do 24:00 zdarma',soon:'line-up čoskoro',
+ jbK:'Music by JUKEBoX',jbH:'Hudobný automat',jbP:'Vyber si platňu. Každá je večer, ktorý sa v Cabale naozaj konal.',last:'Naposledy',
+ barK:'Bar',barH:'Modrý bar',barP:'Stovky pohárov svietia na modro a za nimi je celá stena fliaš. Miešame drinky, nalievame klasiku a nealko máme tiež.',
+ b1:'Miešané drinky a koktaily',b2:'Absolut, Beefeater, Red Bull a ďalšie',b3:'Stôl pre partiu? Zavolaj vopred na 0949 214 551.',b4:'Večer vyjde približne na 15 – 45 € na osobu',bnote:'* podľa hodnotení na Google',
+ parK:'Parket',parH:'Parket o polnoci',parP:'Svetlá, dym, zrkadlová guľa a ľudia, ktorí prišli tancovať.',vcap:'Techno Zone v Cabale · video @jeremy__clubber',
+ infoK:'Kontakt',infoH:'Ako k nám',hoursH:'Otváracie hodiny',addrH:'Adresa',addrP:'V centre Pezinka, pár minút pešo od železničnej stanice.',navG:'Navigovať',contH:'Rezervácie',taxiH:'Taxi domov · Premium Taxi Pezinok, non-stop',
+ q1:'Koľko stojí vstup?',a1:'Do polnoci neplatíš nič. Po polnoci podľa akcie.',q2:'Dá sa rezervovať stôl?',a2:'Áno. Zavolaj na 0949 214 551 alebo napíš na info@cabal.sk.',
+ q3:'Môžem vnútri fajčiť?',a3:'Nie, Cabal je nefajčiarsky klub. Vzduch na parkete zostáva čistý.',q4:'Kde nájdem aktuálny program?',a4:'Každý týždeň na Instagrame @cabalclubpezinok, na Facebooku a tu na stránke.',
+ q5:'Ako sa dostanem domov?',a5:'Premium Taxi Pezinok jazdí non-stop: 0910 22 66 00. Železničná stanica je pár minút pešo.',
+ foot:'Nočný tanečný klub · Jesenského 4, Pezinok',unvN:'Údaje označené * sme nevedeli overiť.'},
+en:{nProg:'Events',nJb:'Jukebox',nBar:'Bar',nPar:'Dance floor',nInfo:'Contact',callS:'Book',
+ h1:'A late-night dance club in the heart of <em>Pezinok</em>',sub:'Friday and Saturday from 22:00 to 04:00. A stylish non-smoking club, good music and fun until morning.',
+ c1:'Free entry before midnight',c2:'Non-smoking club',c3:'Jesenského 4, Pezinok',cta1:'Book a table',cta2:'This weekend',
+ open:'Open until 04:00',closed:'Closed · opens {d} at {t}',closedS:'Closed · {d} {t}',next:'Next:',
+ cdA:'Doors open in',cdF:'Free entry for another',cdL:'Night ends in',
+ mA:'Doors open {d} at {t}. Entry is free until midnight.',mF:'Here before midnight? Your entry is free.',mL:'The floor is full, we close at 04:00.',
+ u:['d','h','min','s'],today:'today',tomorrow:'tomorrow',todayTag:'Tonight',
+ dIn:['on Sunday','on Monday','on Tuesday','on Wednesday','on Thursday','on Friday','on Saturday'],dS:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+ dL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],cls:'closed',
+ nocK:'One night',nocH:'Six hours at Cabal',nocP:'Entry is free until midnight. Then the floor fills up and the music plays until four.',freeBand:'22:00 – 24:00 · free entry',
+ s1h:'Doors open',s1p:'First drinks at the blue bar while your crew arrives.',s2h:'Midnight',s2p:'Until now, entry was free. Early birds win.',
+ s3h:'Full dance floor',s3p:'Lights, smoke and hits from pop to latino. The DJ plays what people dance to.',s4h:'Last song',s4p:'Then a taxi home: Premium Taxi Pezinok, 0910 22 66 00.',
+ nowL:'now',tlOff:'Next night: {d} from {t}.',
+ progK:'Events',progH:'This month',progP:'Posters and line-ups go up on Instagram, usually midweek.',pnote:'* not confirmed yet, follow @cabalclubpezinok on Instagram',free:'free until 24:00',soon:'line-up soon',
+ jbK:'Music by JUKEBoX',jbH:'The jukebox',jbP:'Pick a record. Each one is a night that really happened at Cabal.',last:'Last time',
+ barK:'Bar',barH:'The blue bar',barP:'Hundreds of glasses glow blue in front of a whole wall of bottles. Mixed drinks, the classics, and soft drinks too.',
+ b1:'Mixed drinks and cocktails',b2:'Absolut, Beefeater, Red Bull and more',b3:'Coming with a group? Call ahead: 0949 214 551.',b4:'A night out costs roughly €15 – 45 per person',bnote:'* based on Google reviews',
+ parK:'Dance floor',parH:'Midnight on the floor',parP:'Lights, smoke, a mirror ball and people who came to dance.',vcap:'Techno Zone at Cabal · video @jeremy__clubber',
+ infoK:'Contact',infoH:'Getting here',hoursH:'Opening hours',addrH:'Address',addrP:'In the centre of Pezinok, a few minutes’ walk from the train station.',navG:'Directions',contH:'Reservations',taxiH:'Taxi home · Premium Taxi Pezinok, 24/7',
+ q1:'How much is entry?',a1:'Nothing before midnight. After midnight it depends on the event.',q2:'Can I book a table?',a2:'Yes. Call 0949 214 551 or email info@cabal.sk.',
+ q3:'Can I smoke inside?',a3:'No, Cabal is a non-smoking club. The air on the dance floor stays clean.',q4:'Where do I find the current line-up?',a4:'Every week on Instagram @cabalclubpezinok, on Facebook and here.',
+ q5:'How do I get home?',a5:'Premium Taxi Pezinok runs 24/7: 0910 22 66 00. The train station is a few minutes’ walk away.',
+ foot:'Late-night dance club · Jesenského 4, Pezinok',unvN:'Details marked * could not be verified.'},
+uk:{nProg:'Програма',nJb:'Джукбокс',nBar:'Бар',nPar:'Танцпол',nInfo:'Контакти',callS:'Бронювання',
+ h1:'Нічний танцювальний клуб у центрі <em>Пезінка</em>',sub:'Пʼятниця та субота з 22:00 до 04:00. Стильний клуб без куріння, хороша музика й розваги до ранку.',
+ c1:'До опівночі вхід 0 €',c2:'Клуб без куріння',c3:'Єсенського 4, Пезінок',cta1:'Забронювати стіл',cta2:'Програма вихідних',
+ open:'Відчинено до 04:00',closed:'Зачинено · відчиняємо {d} о {t}',closedS:'Зачинено · {d} {t}',next:'Найближче:',
+ cdA:'До відкриття',cdF:'Вхід безкоштовний ще',cdL:'До кінця ночі',
+ mA:'Відчиняємо {d} о {t}. До опівночі вхід безкоштовний.',mF:'Ти тут до опівночі? Вхід для тебе безкоштовний.',mL:'Танцпол повний, зачиняємо о 04:00.',
+ u:['д','год','хв','с'],today:'сьогодні',tomorrow:'завтра',todayTag:'Сьогодні',
+ dIn:['у неділю','у понеділок','у вівторок','у середу','у четвер','у пʼятницю','у суботу'],dS:['Нд','Пн','Вт','Ср','Чт','Пт','Сб'],
+ dL:['Неділя','Понеділок','Вівторок','Середа','Четвер','Пʼятниця','Субота'],cls:'зачинено',
+ nocK:'Одна ніч',nocH:'Шість годин у Cabal',nocP:'До опівночі вхід безкоштовний. Потім танцпол заповнюється, і музика грає до четвертої.',freeBand:'22:00 – 24:00 · вхід безкоштовний',
+ s1h:'Відчиняємо двері',s1p:'Перші напої біля синього бару, поки збирається компанія.',s2h:'Опівніч',s2p:'До цієї хвилини вхід безкоштовний. Хто прийшов раніше, той виграв.',
+ s3h:'Повний танцпол',s3p:'Світло, дим і хіти від попу до латино. DJ грає те, під що танцюють.',s4h:'Остання пісня',s4p:'А додому на таксі: Premium Taxi Pezinok, 0910 22 66 00.',
+ nowL:'зараз',tlOff:'Найближча ніч: {d} з {t}.',
+ progK:'Програма',progH:'Цього місяця',progP:'Афіші та лайн-ап публікуємо в Instagram, зазвичай у середині тижня.',pnote:'* ще не підтверджено, стеж за Instagram @cabalclubpezinok',free:'до 24:00 безкоштовно',soon:'лайн-ап скоро',
+ jbK:'Music by JUKEBoX',jbH:'Музичний автомат',jbP:'Обери платівку. Кожна з них — вечір, який справді був у Cabal.',last:'Востаннє',
+ barK:'Бар',barH:'Синій бар',barP:'Сотні келихів світяться синім, а за ними ціла стіна пляшок. Змішуємо коктейлі, наливаємо класику, є й безалкогольні напої.',
+ b1:'Змішані напої та коктейлі',b2:'Absolut, Beefeater, Red Bull та інші',b3:'Ідеш компанією? Зателефонуй заздалегідь: 0949 214 551.',b4:'Вечір коштує приблизно 15 – 45 € на особу',bnote:'* за відгуками в Google',
+ parK:'Танцпол',parH:'Танцпол опівночі',parP:'Світло, дим, дзеркальна куля й люди, які прийшли танцювати.',vcap:'Techno Zone у Cabal · відео @jeremy__clubber',
+ infoK:'Контакти',infoH:'Як нас знайти',hoursH:'Години роботи',addrH:'Адреса',addrP:'У центрі Пезінка, кілька хвилин пішки від залізничного вокзалу.',navG:'Маршрут',contH:'Бронювання',taxiH:'Таксі додому · Premium Taxi Pezinok, цілодобово',
+ q1:'Скільки коштує вхід?',a1:'До опівночі нічого не платиш. Після опівночі залежить від вечірки.',q2:'Чи можна забронювати стіл?',a2:'Так. Телефонуй 0949 214 551 або пиши на info@cabal.sk.',
+ q3:'Чи можна курити всередині?',a3:'Ні, Cabal — клуб без куріння. Повітря на танцполі залишається чистим.',q4:'Де знайти актуальну програму?',a4:'Щотижня в Instagram @cabalclubpezinok, у Facebook і тут, на сайті.',
+ q5:'Як дістатися додому?',a5:'Premium Taxi Pezinok працює цілодобово: 0910 22 66 00. Вокзал за кілька хвилин пішки.',
+ foot:'Нічний танцювальний клуб · Єсенського 4, Пезінок',unvN:'Дані, позначені *, ми не змогли перевірити.'}
+};
+let LANG='sk';try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('cabal_lang');LANG=(q&&T[q]?q:null)||(s&&T[s]?s:null)||'sk'}catch(e){}
+const X=()=>T[LANG];
+
+/* ---------------- events (IG @cabalclubpezinok) ---------------- */
+const EV=[
+ {d:'2026-12-04',n:'Friday Party',dj:'JUKEBoX',p:'p_friday',free:1,q:{sk:'Piatková klasika: hity, ktoré poznáš, a do polnoci vstup zadarmo.',en:'The Friday classic: hits you know and free entry until midnight.',uk:'Пʼятнична класика: хіти, які ти знаєш, і безкоштовний вхід до опівночі.'}},
+ {d:'2026-12-05',n:'Mikulášska party',dj:'JUKEBoX',p:'p_mikulas',free:1,q:{sk:'Mikulášska sobota. Kto bol dobrý, príde skôr a vstup má zadarmo.',en:'St. Nicholas Saturday. Be good, come early and get in free.',uk:'Миколаївська субота. Хто був чемним, приходить раніше й заходить безкоштовно.'}},
+ {d:'2026-12-11',to:'2026-12-19',n:'Friday & Saturday',dj:'soon',x:1,free:1,rng:'11.–19.12.',q:{sk:'Ďalšie víkendy 11.–12. a 18.–19. 12., vždy 22:00 – 04:00. Plagáty zverejníme na Instagrame počas týždňa.',en:'More weekends on 11–12 and 18–19 Dec, always 22:00 – 04:00. Posters go up on Instagram during the week.',uk:'Наступні вихідні 11–12 та 18–19 грудня, завжди 22:00 – 04:00. Афіші опублікуємо в Instagram протягом тижня.'}},
+ {d:'2026-12-26',n:'Štefanská party',dj:'soon',x:1,free:1,q:{sk:'Minulý rok bola Štefanská party 26.12. v Cabale. Tento rok čakáme na potvrdenie.',en:'Last year Cabal threw a St. Stephen’s party on 26 Dec. This year’s is still to be confirmed.',uk:'Минулого року 26.12 у Cabal була вечірка на День святого Штефана. Цього року ще чекаємо підтвердження.'}},
+ {d:'2026-12-31',n:'Silvester v Cabale',dj:'soon',x:1,st:21,q:{sk:'Silvester v Cabale bol aj minulý rok, od 21:00 do 04:00.',en:'Cabal did New Year’s Eve last year too, from 21:00 to 04:00.',uk:'Новорічна ніч у Cabal була й минулого року, з 21:00 до 04:00.'}}
+];
+
+/* ---------------- jukebox records (all real nights from IG) ---------------- */
+const JB=[
+ {c:'A1',n:'Friday Party',s:'Music by JUKEBoX',img:'p_friday',l:'4. 12. 2026',t:{sk:'Každý piatok od 22:00. Hity, ktoré poznáš, a vstup do polnoci zadarmo.',en:'Every Friday from 22:00. Hits you know and free entry until midnight.',uk:'Щопʼятниці з 22:00. Хіти, які ти знаєш, і безкоштовний вхід до опівночі.'}},
+ {c:'A2',n:'Saturday Night Fever',s:'DJ Michael G',img:'p_fever',l:'28. 11. 2026',t:{sk:'Sobota s DJ Michael G. Disco nálada, drink v ruke a parket do štvrtej.',en:'Saturday with DJ Michael G. Disco mood, a drink in hand and dancing until four.',uk:'Субота з DJ Michael G. Диско-настрій, напій у руці й танці до четвертої.'}},
+ {c:'A3',n:'Mikulášska party',s:'Music by JUKEBoX',img:'p_mikulas',l:'5. 12. 2026',t:{sk:'Mikuláš v klube. Santa za pultom a vianočná nálada na parkete.',en:'St. Nicholas at the club. Santa behind the decks and festive mood on the floor.',uk:'Миколай у клубі. Санта за пультом і святковий настрій на танцполі.'}},
+ {c:'A4',n:'Halloween Weekend',s:'JUKEBoX · DJ Michael G',img:'p_halloween',l:'30. – 31. 10. 2026',t:{sk:'Dve noci v maskách, piatok aj sobota. Tekvice, dym a strašidelne dobrá hudba.',en:'Two nights in costume, Friday and Saturday. Pumpkins, smoke and scary good music.',uk:'Дві ночі в костюмах, пʼятниця й субота. Гарбузи, дим і моторошно хороша музика.'}},
+ {c:'B1',n:'Oldies Party',s:'DJ Michael G',img:'gula',l:'17. 10. 2026',t:{sk:'Hity, na ktoré tancovali rodičia, a ty ich vieš tiež naspamäť.',en:'The hits your parents danced to, and you know every word too.',uk:'Хіти, під які танцювали батьки, і ти теж знаєш їх напамʼять.'}},
+ {c:'B2',n:'Welcome Drink',s:'pre ženy · for ladies',img:'koktaily',l:'3. 10. 2026',t:{sk:'Počas celého večera welcome drink pre ženy. Stačí prísť.',en:'A welcome drink for every lady, all night long. Just show up.',uk:'Welcome drink для жінок протягом усього вечора. Просто приходь.'}},
+ {c:'B3',n:'Vinobranie',s:'DJ Michael G',img:'pohare',l:'18. – 19. 9. 2026',t:{sk:'Pezinské vinobranie nekončí pri stánkoch. Po burčiaku sa ide tancovať do Cabalu.',en:'Pezinok’s wine harvest festival doesn’t end at the stalls. After the young wine, everyone dances at Cabal.',uk:'Свято збору винограду в Пезінку не закінчується біля яток. Після молодого вина всі йдуть танцювати в Cabal.'}},
+ {c:'B4',n:'Techno Zone',s:'Jeremy Clubber & friends',img:'parket_luce',l:'2024',t:{sk:'Hard techno, dym a lasery. Ukázali, že aj v Pezinku je veľká techno komunita.',en:'Hard techno, smoke and lasers. Proof that Pezinok has a big techno crowd too.',uk:'Хард-техно, дим і лазери. Доказ того, що в Пезінку теж є велика техно-спільнота.'}},
+ {c:'C1',n:'Autumn Bass II',s:'Bass3gule × Bassinvasion',img:'dj',l:'24. 10. 2025',t:{sk:'Čistý drum & bass: Teddy Belly, Beato, Roman V, Kefoman a Crane.',en:'Pure drum & bass: Teddy Belly, Beato, Roman V, Kefoman and Crane.',uk:'Чистий drum & bass: Teddy Belly, Beato, Roman V, Kefoman і Crane.'}},
+ {c:'C2',n:'GinDay Afterparty',s:'GinDay Pezinok',img:'bar_modry',l:'2025',t:{sk:'Festival ginu skončil o 23:00, žúrka pokračovala v Cabale. VIP hostia dostali ginový welcome drink.',en:'The gin festival ended at 23:00 and the party moved to Cabal. VIP guests got a gin welcome drink.',uk:'Джин-фестиваль закінчився о 23:00, а вечірка продовжилася в Cabal. VIP-гості отримали джиновий welcome drink.'}},
+ {c:'C3',n:'Štefanská party',s:'26. 12.',img:'parket_dvojica',l:'26. 12. 2025',t:{sk:'Po Vianociach sa ide von. Štefan v Cabale a vstup do polnoci zadarmo.',en:'After Christmas, it’s time to go out. St. Stephen’s night at Cabal, free entry until midnight.',uk:'Після Різдва час вийти з дому. Вечір святого Штефана в Cabal, вхід до опівночі безкоштовний.'}},
+ {c:'C4',n:'Silvester v Cabale',s:'31. 12.',img:'gula',l:'31. 12. 2025',t:{sk:'Posledná noc roka od 21:00 do 04:00. Polnoc pod zrkadlovou guľou.',en:'The last night of the year, 21:00 to 04:00. Midnight under the mirror ball.',uk:'Остання ніч року з 21:00 до 04:00. Опівніч під дзеркальною кулею.'}}
+];
+
+/* ---------------- time helpers (Europe/Bratislava) ---------------- */
+function pkNow(){try{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(p=>o[p.type]=+p.value);return new Date(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)}catch(e){return new Date()}}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const pad=n=>String(n).padStart(2,'0');
+function nights(now){const out=[];const base=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
+  for(let i=0;i<16;i++){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i);const wd=d.getDay();const ev=EV.find(e=>e.d===ymd(d));
+    if(wd===5||wd===6||ev){const sh=ev&&ev.st?ev.st:22;out.push({st:new Date(d.getFullYear(),d.getMonth(),d.getDate(),sh,0),mid:new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,0,0),en:new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,4,0),ev,day:d,sh})}}
+  return out}
+function dayWord(d,now){const a=new Date(now.getFullYear(),now.getMonth(),now.getDate());const b=new Date(d.getFullYear(),d.getMonth(),d.getDate());const diff=Math.round((b-a)/864e5);
+  if(diff===0)return X().today;if(diff===1)return X().tomorrow;return X().dIn[d.getDay()]}
+const upcoming=now=>EV.filter(e=>{const d=pD(e.to||e.d);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,4,0)>now});
+const evLab=d=>X().dS[d.getDay()]+' '+d.getDate()+'. '+(d.getMonth()+1)+'.';
+
+let target=null,mode='A',curNight=null,nextNight=null;
+function status(){const now=pkNow();const ns=nights(now);const cur=ns.find(n=>now>=n.st&&now<n.en);const nx=ns.find(n=>n.st>now);curNight=cur;nextNight=nx;
+  const t=X();
+  if(cur){$('#dot').classList.add('on');$('#stx').textContent=t.open;
+    if(now<cur.mid&&!(cur.ev&&!cur.ev.free&&cur.ev.st)){mode='F';target=cur.mid}else{mode='L';target=cur.en}}
+  else{$('#dot').classList.remove('on');mode='A';
+    if(nx){const tt=pad(nx.sh)+':00';$('#stx').textContent=t[innerWidth<760?'closedS':'closed'].replace('{d}',dayWord(nx.st,now)).replace('{t}',tt);target=nx.st}else{$('#stx').textContent='';target=null}}
+  const up=upcoming(now);const e=up[0];
+  if(e){const d=pD(e.d);const tn=cur&&ymd(cur.day)===e.d;$('#nx').innerHTML=(tn?t.todayTag+':':t.next)+' <b>'+evLab(d)+' · '+e.n+(e.x?'*':'')+'</b>'+(e.dj!=='soon'?' · '+e.dj:'')}else{$('#nx').innerHTML=''}
+  $('#cdl').textContent=mode==='F'?t.cdF:mode==='L'?t.cdL:t.cdA;
+  $('#midn').textContent=mode==='F'?t.mF:mode==='L'?t.mL:(nx?t.mA.replace('{d}',dayWord(nx.st,now)).replace('{t}',pad(nx.sh)+':00'):'');
+  // timeline now marker
+  const tn=$('#tlnow'),off=$('#tloff');
+  if(cur){const p=Math.min(1,Math.max(0,(now-new Date(cur.day.getFullYear(),cur.day.getMonth(),cur.day.getDate(),22,0))/(6*36e5)));tn.style.display='block';tn.style.left=(p*100)+'%';tn.dataset.l=t.nowL+' '+pad(now.getHours())+':'+pad(now.getMinutes());off.textContent=''}
+  else{tn.style.display='none';off.textContent=nx?t.tlOff.replace('{d}',dayWord(nx.st,now)+' ('+evLab(nx.day)+')').replace('{t}',pad(nx.sh)+':00'):''}
+}
+function tick(){const now=pkNow();if(!target||now>=target)status();if(!target)return;const s=Math.floor(Math.max(0,target-now)/1000);
+  const v=[Math.floor(s/86400),pad(Math.floor(s%86400/3600)),pad(Math.floor(s%3600/60)),pad(s%60)];
+  const is=$$('#cdn i');is.forEach((el,i)=>{const b=el.querySelector('b'),sp=el.querySelector('span');if(b.textContent!=String(v[i]))b.textContent=v[i];sp.textContent=X().u[i]});
+  is[0].style.display=v[0]===0?'none':''}
+
+/* ---------------- program ---------------- */
+function renderProg(){const now=pkNow();const t=X();const wrap=$('#prog');wrap.innerHTML='';
+  upcoming(now).forEach(e=>{const d=pD(e.d);const el=document.createElement('div');el.className='ev rv'+(e.rng?' wk':'')+(e.x?' tbc':'')+(e.p?' hasp':'');
+    const tonight=ymd(d)===ymd(now)||(now.getHours()<4&&ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1))===e.d);if(tonight)el.classList.add('today');
+    el.innerHTML='<div class="ev-d"><small data-today="'+t.todayTag+'">'+(e.rng?t.dS[5]+' + '+t.dS[6]:t.dS[d.getDay()])+(e.st?' · '+pad(e.st)+':00':'')+'</small><b>'+(e.rng?e.rng:pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.')+'</b></div>'+
+      '<div><div class="ev-n">'+e.n+(e.x?'<span class="unv">*</span>':'')+'</div><div class="ev-q">'+e.q[LANG]+'</div></div>'+
+      '<div class="ev-r"><b>'+(e.dj==='soon'?t.soon:e.dj)+'</b>'+(e.free?'<span class="badge">'+t.free+'</span>':'')+'</div>'+
+      (e.p?'<div class="ev-post"><img loading="lazy" src="img/'+e.p+'.webp" alt="'+e.n+'"></div><img class="ev-th" loading="lazy" src="img/'+e.p+'.webp" alt="'+e.n+'">':'');
+    wrap.appendChild(el)});
+  revealNow()}
+function renderHours(){const now=pkNow();const wd=now.getHours()<4?(now.getDay()+6)%7:now.getDay();const order=[1,2,3,4,5,6,0];
+  $('#hours').innerHTML=order.map(i=>{const on=i===5||i===6;return '<li class="'+(on?'':'off')+(i===wd?' today':'')+'"><span>'+X().dL[i]+'</span><span class="mono">'+(on?'22:00 – 04:00':X().cls)+'</span></li>'}).join('')}
+
+/* ---------------- jukebox ---------------- */
+let jbI=0;
+function renderJB(){$('#strips').innerHTML=JB.map((r,i)=>'<button class="strip'+(i===jbI?' on':'')+'" data-i="'+i+'"><span class="code">'+r.c+'</span><span class="tt"><b>'+r.n+'</b><i>'+r.s+'</i></span></button>').join('');showJB(false)}
+function showJB(anim){const r=JB[jbI];$('#jbc').textContent=r.c+' · '+r.s;$('#jbt').textContent=r.n;$('#jbd').textContent=r.t[LANG];$('#jbl').textContent=X().last+': '+r.l;
+  const im=$('#jbimg');if(im.getAttribute('src')!=='img/'+r.img+'.webp')im.src='img/'+r.img+'.webp';
+  if(anim&&!RM){const d=$('#disc');d.classList.add('play');clearTimeout(showJB.t);showJB.t=setTimeout(()=>d.classList.remove('play'),5200)}}
+$('#strips').addEventListener('click',e=>{const b=e.target.closest('.strip');if(!b)return;jbI=+b.dataset.i;$$('.strip').forEach((s,j)=>s.classList.toggle('on',j===jbI));showJB(true)});
+
+/* ---------------- language ---------------- */
+function apply(){document.documentElement.lang=LANG==='uk'?'uk':LANG;const t=X();
+  $$('[data-t]').forEach(el=>{const k=el.dataset.t;if(t[k]!=null){if(/<em>|&nbsp;/.test(t[k]))el.innerHTML=t[k];else el.textContent=t[k]}});
+  $$('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  status();tick();renderProg();renderHours();renderJB()}
+$$('.langs button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('cabal_lang',LANG)}catch(e){}apply()});
+
+/* ---------------- mirror ball ---------------- */
+let scrollVel=0;
+(function(){const cv=$('#ball'),ctx=cv.getContext('2d');let W,H,DPR,cx,cy,R,facets=[],rot=0,last=0,vis=true;
+  const rnd=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)};
+  function build(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    const m=W<760||(H>W&&W<1100),ls=H<540&&W>=600;const bar=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bar'))||48;
+    if(m){R=Math.min(W*.26,150);cx=W*.5;cy=bar+R+30}else if(ls){R=H*.26;cx=W*.8;cy=bar+R+30}else{R=Math.min(H*.25,W*.16,240);cx=W*.74;cy=H*.42}
+    facets=[];const rows=m?18:24;for(let i=0;i<rows;i++){const a0=-Math.PI/2+i*Math.PI/rows,a1=a0+Math.PI/rows,ac=(a0+a1)/2;const n=Math.max(6,Math.round(2*rows*Math.cos(ac)));
+      for(let j=0;j<n;j++){facets.push({a0,a1,ac,l0:j*2*Math.PI/n,l1:(j+1)*2*Math.PI/n,lc:(j+.5)*2*Math.PI/n,s:rnd(i,j),k:rnd(j+7,i+3)})}}}
+  const L=[-.5,.55,.67];const ln=Math.hypot(...L);L[0]/=ln;L[1]/=ln;L[2]/=ln;
+  const Hh=[L[0],L[1],L[2]+1];const hn=Math.hypot(...Hh);Hh[0]/=hn;Hh[1]/=hn;Hh[2]/=hn;
+  function P(a,l){return[cx+R*Math.cos(a)*Math.sin(l),cy-R*Math.sin(a)]}
+  function draw(t){ctx.clearRect(0,0,W,H);const D=Math.max(W,H);
+    for(const f of facets){if(f.s<.72)continue;const l=f.lc+rot;const z=Math.cos(f.ac)*Math.cos(l);if(z<.1)continue;
+      const ang=Math.atan2(-Math.sin(f.ac)*1.2,Math.sin(l));const dist=R*1.3+(Math.abs(Math.sin(l))*.7+f.k*.6)*D*.55;
+      const sx=cx+Math.cos(ang)*dist,sy=cy+Math.sin(ang)*dist;if(sx<-10||sx>W+10||sy<-10||sy>H+10)continue;
+      ctx.globalAlpha=Math.min(1,z)*.6;ctx.fillStyle=f.k<.4?'#c9a464':f.k<.75?'#5cc2ff':'#f2c6d4';ctx.beginPath();ctx.arc(sx,sy,2+f.k*5,0,7);ctx.fill()}
+    ctx.globalAlpha=1;ctx.strokeStyle='#5a4a3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,cy-R);ctx.stroke();
+    ctx.fillStyle='#0b0809';ctx.beginPath();ctx.arc(cx,cy,R+1,0,7);ctx.fill();
+    for(const f of facets){const lc=f.lc+rot;const z=Math.cos(f.ac)*Math.cos(lc);if(z<=0.04)continue;
+      const q=[P(f.a0,f.l0+rot),P(f.a0,f.l1+rot),P(f.a1,f.l1+rot),P(f.a1,f.l0+rot)];const mx=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,my=(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4;
+      const nx=Math.cos(f.ac)*Math.sin(lc),ny=Math.sin(f.ac),nz=z;const df=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]);const sp=Math.pow(Math.max(0,nx*Hh[0]+ny*Hh[1]+nz*Hh[2]),40);
+      let v=22+df*120+f.s*45+sp*200;const tw=Math.sin(t*.003+f.s*70+f.k*20);if(tw>.992)v=255;
+      let rr=v,gg=v-3,bb=v;if(f.k<.05){rr=v*.45;gg=v*.85;bb=Math.min(255,v*1.25)}else if(f.k>.965){rr=Math.min(255,v*1.1);gg=v*.85;bb=v*.5}
+      ctx.fillStyle='rgb('+(Math.min(255,rr)|0)+','+(Math.min(255,gg)|0)+','+(Math.min(255,bb)|0)+')';
+      const g=.84;ctx.beginPath();q.forEach((p,i)=>{const x=mx+(p[0]-mx)*g,y=my+(p[1]-my)*g;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill()}
+  }
+  function loop(t){requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(64,t-(last||t));last=t;
+    rot+=dt*(0.00018+Math.min(.004,Math.abs(scrollVel)*.00004));scrollVel*=.92;draw(t)}
+  build();addEventListener('resize',()=>{build();draw(performance.now())});
+  new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting)).observe(cv);
+  if(RM){draw(0)}else requestAnimationFrame(loop);
+})();
+
+/* ---------------- lightbox ---------------- */
+const lbx=$('#lb'),li=$('#lbi');let lbList=[],lbI=0,lenis=null;
+function openLb(src,list){lbList=list;lbI=Math.max(0,list.indexOf(src));const f=$('#flash');f.classList.remove('go');void f.offsetWidth;if(!RM)f.classList.add('go');li.src=lbList[lbI];lbx.classList.add('on');if(lenis)lenis.stop()}
+function closeLb(){lbx.classList.remove('on');if(lenis)lenis.start()}
+function stepLb(d){lbI=(lbI+d+lbList.length)%lbList.length;li.src=lbList[lbI]}
+$('#lbx').onclick=closeLb;$('#lbp').onclick=()=>stepLb(-1);$('#lbn').onclick=()=>stepLb(1);lbx.addEventListener('click',e=>{if(e.target===lbx)closeLb()});
+addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1)});
+let tx0=null;lbx.addEventListener('touchstart',e=>tx0=e.touches[0].clientX,{passive:true});lbx.addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)stepLb(dx<0?1:-1);tx0=null});
+$('#ph').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;openLb(f.dataset.src,$$('#ph figure').map(x=>x.dataset.src))});
+
+/* ---------------- cursor ---------------- */
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;document.documentElement.classList.add('cc');const c=$('#cur');
+  addEventListener('pointermove',e=>{c.style.opacity=1;c.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';c.classList.toggle('big',!!e.target.closest('a,button,.ev,figure,summary'))},{passive:true});
+  document.addEventListener('mouseleave',()=>c.style.opacity=0)})();
+
+/* ---------------- video ---------------- */
+(function(){const v=$('#vid');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();
+
+/* ---------------- scroll / reveal ---------------- */
+function revealNow(){if(!window.gsap||!window.ScrollTrigger||RM){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
+  $$('.rv:not(.done)').forEach(el=>{el.classList.add('done');gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 94%'}})});ScrollTrigger.refresh()}
+try{if(window.Lenis&&!RM){lenis=new Lenis({lerp:.11});lenis.on('scroll',e=>{scrollVel=e.velocity||0});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const tg=$(a.getAttribute('href'));if(tg){e.preventDefault();lenis.scrollTo(tg,{offset:-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bar'))||48)})}}))}
+  else{let ly=scrollY;addEventListener('scroll',()=>{scrollVel=scrollY-ly;ly=scrollY},{passive:true})}}catch(e){lenis=null}
+try{if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);if(lenis)lenis.on('scroll',ScrollTrigger.update);
+  if(!RM){gsap.from('.hero .logo',{opacity:0,y:-20,duration:1.1,delay:.2,ease:'power3.out'});gsap.from('.hero h1,.hero .sub,.hero .mid,.hero .chips,.hero .cta',{opacity:0,y:24,duration:.9,delay:.45,stagger:.1,ease:'power3.out'});
+    gsap.to('#barimg',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.barimg',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.fromTo('.tl-free',{width:'0%'},{width:'33.333%',duration:1.4,ease:'power2.out',scrollTrigger:{trigger:'.tl',start:'top 85%'}})}}}catch(e){}
+
+apply();revealNow();setInterval(tick,1000);
+</script>
+</body>
+</html>
